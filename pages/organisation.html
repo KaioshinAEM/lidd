@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organisation — LIDD | Lycée Inter-Départemental de Djambala</title>
+  <meta name="description" content="Organisation administrative, corps enseignant, service traiteur et intendance du Lycée Inter-Départemental de Djambala." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/organisation.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="../index.html">
+      <div class="nav-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+      <div class="nav-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Accueil</a><div class="nav-sep"></div>
+      <a href="etablissement.html">Établissement</a><div class="nav-sep"></div>
+      <a href="academie.html">Académie</a><div class="nav-sep"></div>
+      <a href="vie-scolaire.html">Vie scolaire</a><div class="nav-sep"></div>
+      <a href="organisation.html" class="active">Organisation</a><div class="nav-sep"></div>
+      <a href="actualites.html">Actualités</a><div class="nav-sep"></div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button id="burger" aria-label="Menu"><div class="burger-lines"><span></span><span></span></div></button>
+  </nav>
+  <div id="nav-overlay"></div>
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD</strong>
+      <div class="mobile-nav-close" id="mobileNavClose"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <a href="../index.html"><i class="fa-solid fa-house"></i>Accueil</a>
+    <a href="etablissement.html"><i class="fa-solid fa-landmark"></i>Établissement</a>
+    <a href="academie.html"><i class="fa-solid fa-graduation-cap"></i>Académie</a>
+    <a href="vie-scolaire.html"><i class="fa-solid fa-futbol"></i>Vie scolaire</a>
+    <a href="organisation.html" class="active"><i class="fa-solid fa-sitemap"></i>Organisation</a>
+    <a href="actualites.html"><i class="fa-solid fa-newspaper"></i>Actualités</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section id="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-breadcrumb">
+        <a href="../index.html">Accueil</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Organisation</span>
+      </p>
+      <h1 class="page-hero-title">Organisation du LIDD</h1>
+      <p class="page-hero-sub">Une structure rigoureuse au service de l'excellence et de la vie collective.</p>
+    </div>
+  </section>
+
+  <!-- ORGANIGRAMME -->
+  <section id="organigramme" class="section">
+    <div class="reveal">
+      <p class="section-label">Structure</p>
+      <h2 class="section-title">Organigramme <span class="accent">administratif</span></h2>
+      <p class="section-intro">La direction du LIDD s'articule autour d'un proviseur, épaulé par un proviseur adjoint et une équipe de vie scolaire.</p>
+    </div>
+
+    <div class="organi-wrap reveal" style="transition-delay:0.1s">
+      <div class="organi-tree">
+
+        <!-- Niveau 1 : Proviseur -->
+        <div class="organi-level root">
+          <div class="organi-card card-head">
+            <img src="../assets/images/proviseur/proviseur.jpg" alt="Jean Adélard Mpaka" class="organi-photo" />
+            <p class="organi-name">Jean Adélard Mpaka</p>
+            <p class="organi-role">Proviseur</p>
+          </div>
+        </div>
+
+        <!-- Niveau 2 : Proviseur adjoint + Intendant -->
+        <div class="organi-level" style="--cw:55%">
+          <div class="organi-connector"></div>
+          <div class="organi-card card-mid">
+            <img src="../assets/images/personnel/secretaire-direction.jpg" alt="Patrick Ossebi Malonga" class="organi-photo" />
+            <p class="organi-name">Patrick Ossebi Malonga</p>
+            <p class="organi-role role-mid">Proviseur adjoint</p>
+          </div>
+          <div class="organi-card card-mid">
+            <img src="../assets/images/personnel/comptable.jpg" alt="Solange Batantou Ngoma" class="organi-photo" />
+            <p class="organi-name">Solange Batantou Ngoma</p>
+            <p class="organi-role role-mid">Intendante</p>
+          </div>
+        </div>
+
+        <!-- Niveau 3 : Équipe -->
+        <div class="organi-level" style="--cw:80%">
+          <div class="organi-connector"></div>
+          <div class="organi-card card-base">
+            <img src="../assets/images/personnel/secretaire-direction.jpg" alt="Édouard Nkodia Bikindou" class="organi-photo" />
+            <p class="organi-name">Édouard Nkodia Bikindou</p>
+            <p class="organi-role role-base">Surveillant général</p>
+          </div>
+          <div class="organi-card card-base">
+            <img src="../assets/images/personnel/secretaire-direction.jpg" alt="Chantal Loussakou Poaty" class="organi-photo" />
+            <p class="organi-name">Chantal Loussakou Poaty</p>
+            <p class="organi-role role-base">Chef de service pédago.</p>
+          </div>
+          <div class="organi-card card-base">
+            <img src="../assets/images/personnel/chef-traiteur.jpg" alt="Bertrand Kaya Tchibinda" class="organi-photo" />
+            <p class="organi-name">Bertrand Kaya Tchibinda</p>
+            <p class="organi-role role-base">Responsable traiteur</p>
+          </div>
+          <div class="organi-card card-base">
+            <img src="../assets/images/infrastrucutre/internat.jpg" alt="Équipe surveillants d'internat" class="organi-photo" />
+            <p class="organi-name">Équipe dédiée</p>
+            <p class="organi-role role-base">Surveillants d'internat</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMINISTRATION — CARDS -->
+  <section id="administration" class="section">
+    <div class="reveal">
+      <p class="section-label">Équipe de direction</p>
+      <h2 class="section-title">L'équipe <span class="accent">administrative</span></h2>
+      <p class="section-intro">Les membres de la direction et de l'encadrement qui assurent le bon fonctionnement quotidien du lycée.</p>
+    </div>
+
+    <div class="admin-grid">
+      <div class="person-card reveal" style="transition-delay:0.05s">
+        <div class="person-img-wrap">
+          <img src="../assets/images/proviseur/proviseur.jpg" alt="Jean Adélard Mpaka" class="person-img" loading="lazy" />
+        </div>
+        <div class="person-body">
+          <p class="person-name">Jean Adélard Mpaka</p>
+          <p class="person-role"><i class="fa-solid fa-user-tie"></i> Proviseur</p>
+          <p class="person-detail">Responsable pédagogique et administratif du LIDD. Garant de la mission éducative et institutionnelle de l'établissement.</p>
+        </div>
+      </div>
+      <div class="person-card reveal" style="transition-delay:0.1s">
+        <div class="person-img-wrap">
+          <img src="../assets/images/personnel/secretaire-direction.jpg" alt="Patrick Ossebi Malonga" class="person-img" loading="lazy" />
+        </div>
+        <div class="person-body">
+          <p class="person-name">Patrick Ossebi Malonga</p>
+          <p class="person-role"><i class="fa-solid fa-user-gear"></i> Proviseur adjoint</p>
+          <p class="person-detail">Assiste le proviseur dans la gestion pédagogique et administrative. Assure l'intérim en cas d'absence du proviseur.</p>
+        </div>
+      </div>
+      <div class="person-card reveal" style="transition-delay:0.15s">
+        <div class="person-img-wrap">
+          <img src="../assets/images/personnel/secretaire-direction.jpg" alt="Édouard Nkodia Bikindou" class="person-img" loading="lazy" />
+        </div>
+        <div class="person-body">
+          <p class="person-name">Édouard Nkodia Bikindou</p>
+          <p class="person-role"><i class="fa-solid fa-shield-halved"></i> Surveillant général</p>
+          <p class="person-detail">Responsable de la discipline et de la surveillance des élèves. Coordonne l'équipe des surveillants d'internat.</p>
+        </div>
+      </div>
+      <div class="person-card reveal" style="transition-delay:0.2s">
+        <div class="person-img-wrap">
+          <img src="../assets/images/personnel/comptable.jpg" alt="Solange Batantou Ngoma" class="person-img" loading="lazy" />
+        </div>
+        <div class="person-body">
+          <p class="person-name">Solange Batantou Ngoma</p>
+          <p class="person-role"><i class="fa-solid fa-file-invoice"></i> Intendante</p>
+          <p class="person-detail">Gestion financière et logistique du lycée. Coordonne le service traiteur, l'approvisionnement et l'entretien des infrastructures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPS ENSEIGNANT -->
+  <section id="enseignants" class="section">
+    <div class="reveal">
+      <p class="section-label">Pédagogie</p>
+      <h2 class="section-title">Le corps <span class="accent">enseignant</span></h2>
+      <p class="section-intro">Des enseignants qualifiés, attachés à la réussite de chaque élève, dans toutes les séries et tous les niveaux.</p>
+    </div>
+
+    <div class="enseignants-filters reveal" style="transition-delay:0.1s">
+      <button class="ens-filter active" data-filter="all">Tous</button>
+      <button class="ens-filter" data-filter="sciences">Sciences</button>
+      <button class="ens-filter" data-filter="lettres">Lettres</button>
+      <button class="ens-filter" data-filter="langues">Langues</button>
+      <button class="ens-filter" data-filter="sciences-humaines">Sciences humaines</button>
+    </div>
+
+    <div class="enseignants-grid reveal" style="transition-delay:0.15s">
+      <!-- Mathématiques -->
+      <div class="ens-card" data-cat="sciences">
+        <img src="../assets/images/enseignant/prof-maths.jpg" alt="Fabrice Loemba Ossebi" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Fabrice Loemba Ossebi</p>
+        <p class="ens-matiere">Mathématiques</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- Physique-Chimie -->
+      <div class="ens-card" data-cat="sciences">
+        <img src="../assets/images/enseignant/prof-maths.jpg" alt="Christoval Nganga Loubassou" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Christoval Nganga Loubassou</p>
+        <p class="ens-matiere">Physique-Chimie</p>
+        <p class="ens-serie">Séries C, D</p>
+      </div>
+      <!-- SVT -->
+      <div class="ens-card" data-cat="sciences">
+        <img src="../assets/images/enseignant/prof-svt.jpg" alt="Prisca Mouyabi Ngoulou" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Prisca Mouyabi Ngoulou</p>
+        <p class="ens-matiere">SVT</p>
+        <p class="ens-serie">Séries D</p>
+      </div>
+      <!-- Français -->
+      <div class="ens-card" data-cat="lettres">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Josiane Kaya Bantsimba" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Josiane Kaya Bantsimba</p>
+        <p class="ens-matiere">Français</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- Philosophie -->
+      <div class="ens-card" data-cat="lettres">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Ken Mabiala Nzoussi" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Ken Mabiala Nzoussi</p>
+        <p class="ens-matiere">Philosophie</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- Anglais -->
+      <div class="ens-card" data-cat="langues">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Merveille Kimbembe Loussakou" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Merveille Kimbembe Loussakou</p>
+        <p class="ens-matiere">Anglais</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- Espagnol -->
+      <div class="ens-card" data-cat="langues">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Rayan Nkodia Malonga" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Rayan Nkodia Malonga</p>
+        <p class="ens-matiere">Espagnol</p>
+        <p class="ens-serie">Série A</p>
+      </div>
+      <!-- Histoire-Géo -->
+      <div class="ens-card" data-cat="sciences-humaines">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Dorcas Tchibinda Ngoma" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Dorcas Tchibinda Ngoma</p>
+        <p class="ens-matiere">Histoire-Géographie</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- EPS -->
+      <div class="ens-card" data-cat="sciences">
+        <img src="../assets/images/enseignant/prof-svt.jpg" alt="Béranger Mabiala Kimbembe" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Béranger Mabiala Kimbembe</p>
+        <p class="ens-matiere">EPS</p>
+        <p class="ens-serie">Séries A, C, D</p>
+      </div>
+      <!-- Économie -->
+      <div class="ens-card" data-cat="sciences-humaines">
+        <img src="../assets/images/enseignant/prof-filo.jpg" alt="Chancelvie Poaty Bakekolo" class="ens-photo" loading="lazy" />
+        <p class="ens-name">Chancelvie Poaty Bakekolo</p>
+        <p class="ens-matiere">Économie</p>
+        <p class="ens-serie">Série A</p>
+      </div>
+    </div>
+    <p style="font-size:0.75rem;color:var(--gris-l);margin-top:20px;display:flex;align-items:center;gap:8px;">
+      <i class="fa-solid fa-circle-info" style="color:var(--vert)"></i>
+      Les noms et photos des enseignants seront renseignés avec les données fournies par l'administration.
+    </p>
+  </section>
+
+  <!-- SERVICE TRAITEUR -->
+  <section id="traiteur">
+    <div class="traiteur-bg"></div>
+    <div class="traiteur-inner">
+      <div class="traiteur-text reveal">
+        <p class="section-label on-dark">Logistique de vie</p>
+        <h2 class="section-title">Le service <span class="accent-y">traiteur</span></h2>
+        <p>Au LIDD, le service traiteur n'est pas un simple service de restauration. C'est une composante structurelle de la vie scolaire — un système organisé de prise en charge matérielle des élèves qui permet à chacun de se concentrer entièrement sur ses études sans se soucier des besoins essentiels du quotidien.</p>
+        <p>Historiquement organisé dans la salle polyvalente du lycée, le service traiteur assure une distribution centralisée et régulière de l'ensemble des produits dont les élèves ont besoin tout au long du mois.</p>
+
+        <div class="traiteur-produits">
+          <div class="traiteur-produit"><i class="fa-solid fa-bowl-food"></i><span>Alimentation</span></div>
+          <div class="traiteur-produit"><i class="fa-solid fa-soap"></i><span>Savon & savonnette</span></div>
+          <div class="traiteur-produit"><i class="fa-solid fa-toilet-paper"></i><span>Papier hygiénique</span></div>
+          <div class="traiteur-produit"><i class="fa-solid fa-pump-soap"></i><span>Détergent</span></div>
+          <div class="traiteur-produit"><i class="fa-solid fa-box-open"></i><span>Produits de 1re nécessité</span></div>
+          <div class="traiteur-produit"><i class="fa-solid fa-droplet"></i><span>Eau potable</span></div>
+        </div>
+
+        <div class="traiteur-dist">
+          <p class="traiteur-dist-title"><i class="fa-solid fa-calendar-check"></i> Mode de distribution</p>
+          <p class="traiteur-dist-text">Les distributions sont centralisées et organisées dans la salle polyvalente du lycée. Tous les élèves sont rassemblés et reçoivent leurs dotations selon un calendrier mensuel établi par l'administration. Ce système garantit l'équité et la traçabilité des distributions.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="traiteur-photos">
+          <div><img src="../assets/images/infrastrucutre/internat.jpg" alt="Service traiteur LIDD" loading="lazy" /></div>
+          <div><img src="../assets/images/infrastrucutre/internat.jpg" alt="Repas collectif" loading="lazy" /></div>
+          <div><img src="../assets/images/hero/2.jpg" alt="Distribution produits" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTENDANCE -->
+  <section id="intendance" class="section">
+    <div class="reveal">
+      <p class="section-label">Fonctionnement interne</p>
+      <h2 class="section-title">L'intendance & <span class="accent">la logistique</span></h2>
+      <p class="section-intro">Derrière chaque journée bien organisée au LIDD, une équipe veille au bon fonctionnement de l'ensemble des services — et chaque dimanche, les élèves participent eux-mêmes au grand entretien collectif du campus.</p>
+    </div>
+
+    <div class="intendance-grid">
+      <!-- Gestion de l'internat -->
+      <div class="intendance-card reveal" style="transition-delay:0.1s">
+        <div class="intendance-img-wrap">
+          <img src="../assets/images/infrastrucutre/internat.jpg" alt="Dortoir internat LIDD" loading="lazy" class="intendance-img" />
+          <div class="intendance-img-overlay"></div>
+        </div>
+        <div class="intendance-body">
+          <div class="intendance-icon"><i class="fa-solid fa-bed"></i></div>
+          <p class="intendance-name">Gestion de l'internat</p>
+          <p class="intendance-desc">L'internat accueille les élèves dans un cadre structuré et sécurisé. La gestion des dortoirs, la discipline nocturne et le respect du couvre-feu à 22h relèvent de l'équipe des surveillants.</p>
+          <div class="intendance-items">
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Surveillance nocturne</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Gestion des dortoirs</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Couvre-feu à 22h</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entretien & hygiène -->
+      <div class="intendance-card reveal" style="transition-delay:0.15s">
+        <div class="intendance-img-wrap">
+          <img src="../assets/images/hero/2.jpg" alt="Grand ménage LIDD" loading="lazy" class="intendance-img" />
+          <div class="intendance-img-overlay"></div>
+        </div>
+        <div class="intendance-body">
+          <div class="intendance-icon"><i class="fa-solid fa-broom"></i></div>
+          <p class="intendance-name">Entretien & grand ménage</p>
+          <p class="intendance-desc">Chaque dimanche, les élèves participent au grand ménage collectif du campus : dortoirs, salles de classe, couloirs et devantures sont nettoyés par tous. L'équipe de l'école utilise des machines pour désherber les espaces verts.</p>
+          <div class="intendance-items">
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Grand ménage dominical</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Débroussaillage motorisé</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Entretien des espaces communs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approvisionnement -->
+      <div class="intendance-card reveal" style="transition-delay:0.2s">
+        <div class="intendance-img-wrap">
+          <img src="../assets/images/infrastrucutre/batiment-principal.jpg" alt="Approvisionnement LIDD" loading="lazy" class="intendance-img" />
+          <div class="intendance-img-overlay"></div>
+        </div>
+        <div class="intendance-body">
+          <div class="intendance-icon"><i class="fa-solid fa-boxes-stacking"></i></div>
+          <p class="intendance-name">Approvisionnement</p>
+          <p class="intendance-desc">La chaîne d'approvisionnement garantit la disponibilité continue des denrées alimentaires et des produits de première nécessité pour tous les élèves, selon un planning mensuel rigoureux.</p>
+          <div class="intendance-items">
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Gestion des stocks</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Relations fournisseurs</div>
+            <div class="intendance-item"><i class="fa-solid fa-check"></i> Planification mensuelle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOTTE AUTOMOBILE -->
+  <section id="flotte" class="section" style="background:var(--blanc)">
+    <div class="reveal">
+      <p class="section-label">Mobilité</p>
+      <h2 class="section-title">La flotte <span class="accent">automobile</span></h2>
+      <p class="section-intro">Le LIDD dispose de deux véhicules institutionnels qui assurent l'ensemble des déplacements administratifs, logistiques et humains du lycée.</p>
+    </div>
+
+    <div class="flotte-grid reveal" style="transition-delay:0.1s">
+      <div class="flotte-card">
+        <div class="flotte-img-wrap">
+          <img src="../assets/images/hero/1.jpg" alt="Hiace LIDD" loading="lazy" />
+          <div class="flotte-badge"><i class="fa-solid fa-van-shuttle"></i> Véhicule administratif</div>
+        </div>
+        <div class="flotte-body">
+          <h3 class="flotte-name">Toyota Hiace</h3>
+          <p class="flotte-desc">Le véhicule polyvalent du lycée. Il assure l'ensemble des déplacements administratifs et institutionnels : missions officielles, transport des élèves vers l'hôpital en cas d'urgence médicale, convois lors des jeux ONSSU et toute sortie nécessitant un transport collectif sécurisé.</p>
+          <div class="flotte-usages">
+            <div class="flotte-usage"><i class="fa-solid fa-hospital"></i> Transport médical d'urgence</div>
+            <div class="flotte-usage"><i class="fa-solid fa-medal"></i> Jeux ONSSU & compétitions</div>
+            <div class="flotte-usage"><i class="fa-solid fa-briefcase"></i> Missions administratives</div>
+            <div class="flotte-usage"><i class="fa-solid fa-graduation-cap"></i> Sorties pédagogiques</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flotte-card">
+        <div class="flotte-img-wrap">
+          <img src="../assets/images/hero/2.jpg" alt="Toyota BJ LIDD" loading="lazy" />
+          <div class="flotte-badge flotte-badge-y"><i class="fa-solid fa-truck"></i> Véhicule traiteur</div>
+        </div>
+        <div class="flotte-body">
+          <h3 class="flotte-name">Toyota BJ (type Hilux)</h3>
+          <p class="flotte-desc">Le véhicule dédié au service traiteur. Robuste et adapté aux routes du département des Plateaux, il assure l'acheminement de toutes les denrées alimentaires et des produits de première nécessité depuis les points d'approvisionnement jusqu'au campus du LIDD.</p>
+          <div class="flotte-usages">
+            <div class="flotte-usage"><i class="fa-solid fa-bowl-food"></i> Transport des denrées alimentaires</div>
+            <div class="flotte-usage"><i class="fa-solid fa-box-open"></i> Livraison des produits d'hygiène</div>
+            <div class="flotte-usage"><i class="fa-solid fa-route"></i> Liaisons avec les fournisseurs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANTÉ & BIEN-ÊTRE -->
+  <section id="sante" style="position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background-image:url('../assets/images/hero/1.jpg');background-size:cover;background-position:center;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,21,16,0.93),rgba(27,122,62,0.72));"></div>
+    <div class="sante-inner">
+      <div class="sante-text reveal">
+        <p class="section-label on-dark">Santé scolaire</p>
+        <h2 class="section-title" style="color:#fff">Infirmerie & <span class="accent-y">suivi médical</span></h2>
+        <p>Le bien-être des élèves ne s'arrête pas à l'académique. Le LIDD dispose d'une infirmerie scolaire équipée qui assure les premiers soins sur le campus même. En cas de besoin persistant, le lycée organise le transfert vers l'Hôpital de Djambala, grâce à la Hiace institutionnelle.</p>
+        <p>Chaque dimanche, un professionnel de santé — que les élèves appellent affectueusement <em>Monsieur l'assistant</em> — tient une consultation ouverte à tous. Il examine les élèves, répond à leurs préoccupations de santé, prescrit des traitements et assure une veille sanitaire hebdomadaire sur l'ensemble de la communauté scolaire.</p>
+        <div class="sante-features">
+          <div class="sante-feat"><i class="fa-solid fa-kit-medical"></i><div><strong>Infirmerie sur campus</strong><span>Premiers soins disponibles en permanence</span></div></div>
+          <div class="sante-feat"><i class="fa-solid fa-calendar-check"></i><div><strong>Consultation dominicale</strong><span>Examen médical hebdomadaire pour tous les élèves</span></div></div>
+          <div class="sante-feat"><i class="fa-solid fa-pills"></i><div><strong>Dispensation de médicaments</strong><span>Prescription et suivi des traitements sur place</span></div></div>
+          <div class="sante-feat"><i class="fa-solid fa-hospital"></i><div><strong>Transfert à l'hôpital</strong><span>Transport organisé vers l'Hôpital de Djambala si nécessaire</span></div></div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="sante-person-card">
+          <div class="sante-person-img">
+            <img src="../assets/images/enseignant/prof-svt.jpg" alt="Assistant médical du LIDD" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto;display:block;border:3px solid rgba(255,255,255,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.2);" />
+          </div>
+          <p class="sante-person-name">Guy-Fernand Ossebi Batantou</p>
+          <p class="sante-person-role">Assistant médical du LIDD</p>
+          <p class="sante-person-desc">Professionnel de santé présent chaque dimanche pour assurer le suivi médical de l'ensemble des élèves. Premier recours en cas de problème de santé au sein du lycée.</p>
+          <div class="sante-photos-grid">
+            <img src="../assets/images/hero/2.jpg" alt="Infirmerie scolaire" loading="lazy" />
+            <img src="../assets/images/infrastrucutre/batiment-principal.jpg" alt="Consultation médicale" loading="lazy" />
+            <img src="../assets/images/hero/1.jpg" alt="Médicaments et soins" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="page-cta">
+    <div class="page-cta-bg-img"></div>
+    <div class="page-cta-overlay"></div>
+    <p class="page-cta-title">Voir les actualités du LIDD</p>
+    <p class="page-cta-sub">Communiqués officiels, calendrier des examens et événements à venir.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="actualites.html" class="btn-yellow-solid">Voir les actualités <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="contact.html" class="btn-ghost-white">Nous contacter</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-bg-img"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-emblem"><img src="../assets/images/logos/logo-lidd-footer.png" alt="Logo LIDD" /></div>
+            <div class="footer-brand-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+          </div>
+          <p class="footer-col-desc">Établissement secondaire d'excellence créé en 2013 dans le cadre de la municipalisation accélérée du département des Plateaux.</p>
+          <p class="footer-devise">Travail · Discipline · Réussite</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Navigation</p>
+          <ul>
+            <li><a href="etablissement.html"><i class="fa-solid fa-chevron-right"></i>Établissement</a></li>
+            <li><a href="academie.html"><i class="fa-solid fa-chevron-right"></i>Académie</a></li>
+            <li><a href="vie-scolaire.html"><i class="fa-solid fa-chevron-right"></i>Vie scolaire</a></li>
+            <li><a href="organisation.html"><i class="fa-solid fa-chevron-right"></i>Organisation</a></li>
+            <li><a href="actualites.html"><i class="fa-solid fa-chevron-right"></i>Actualités</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Communauté</p>
+          <ul>
+            <li><a href="../alumni/accueil.html"><i class="fa-solid fa-chevron-right"></i>Anciens élèves</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Promotions</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Témoignages</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Partenaires</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Djambala, Département des Plateaux, République du Congo</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>contact@lidd-djambala.cg</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-user-tie"></i><span><strong>Proviseur :</strong><br>Jean Adélard Mpaka</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lycée Inter-Départemental de Djambala. Tous droits réservés.</span>
+      <div class="footer-tricolor">
+        <span style="background:var(--vert)"></span>
+        <span style="background:var(--jaune)"></span>
+        <span style="background:var(--rouge)"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="../js/organisation.js"></script>
+</body>
+</html>

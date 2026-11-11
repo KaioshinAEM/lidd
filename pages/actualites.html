@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actualités — LIDD | Lycée Inter-Départemental de Djambala</title>
+  <meta name="description" content="Actualités, communiqués officiels et calendrier du Lycée Inter-Départemental de Djambala." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/actualites.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="../index.html">
+      <div class="nav-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+      <div class="nav-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+    </a>
+
+    <div class="nav-links">
+      <a href="../index.html">Accueil</a><div class="nav-sep"></div>
+      <a href="etablissement.html">Établissement</a><div class="nav-sep"></div>
+      <a href="academie.html">Académie</a><div class="nav-sep"></div>
+      <a href="vie-scolaire.html">Vie scolaire</a><div class="nav-sep"></div>
+      <a href="organisation.html">Organisation</a><div class="nav-sep"></div>
+      <a href="actualites.html" class="active">Actualités</a><div class="nav-sep"></div>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <button id="burger" aria-label="Menu">
+      <div class="burger-lines">
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+  </nav>
+
+  <div id="nav-overlay"></div>
+
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD</strong>
+      <div class="mobile-nav-close" id="mobileNavClose">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+    </div>
+
+    <a href="../index.html">
+      <i class="fa-solid fa-house"></i>Accueil
+    </a>
+    <a href="etablissement.html">
+      <i class="fa-solid fa-landmark"></i>Établissement
+    </a>
+    <a href="academie.html">
+      <i class="fa-solid fa-graduation-cap"></i>Académie
+    </a>
+    <a href="vie-scolaire.html">
+      <i class="fa-solid fa-futbol"></i>Vie scolaire
+    </a>
+    <a href="organisation.html">
+      <i class="fa-solid fa-sitemap"></i>Organisation
+    </a>
+    <a href="actualites.html" class="active">
+      <i class="fa-solid fa-newspaper"></i>Actualités
+    </a>
+    <a href="contact.html">
+      <i class="fa-solid fa-envelope"></i>Contact
+    </a>
+  </div>
+
+
+  <!-- PAGE HERO -->
+  <section id="page-hero">
+    <div class="page-hero-bg"></div>
+
+    <div class="page-hero-content">
+      <p class="page-breadcrumb">
+        <a href="../index.html">Accueil</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Actualités</span>
+      </p>
+
+      <h1 class="page-hero-title">Actualités du LIDD</h1>
+      <p class="page-hero-sub">Communiqués officiels, événements et vie du lycée.</p>
+    </div>
+  </section>
+
+
+  <!-- UNE ÉDITORIALE -->
+  <section id="une" class="section">
+    <div class="reveal">
+      <p class="section-label">À la une</p>
+      <h2 class="section-title">Dernières <span class="accent">nouvelles</span></h2>
+    </div>
+
+
+    <!-- Article principal — généré depuis ARTICLES par news-render.js -->
+    <div id="unePrincipale" class="une-principale reveal" style="transition-delay:0.1s">
+      <!-- Contenu injecté dynamiquement -->
+    </div>
+
+
+    <!-- Séparateur -->
+    <div class="une-separator reveal">
+      <div class="une-separator-line"></div>
+      <span class="une-separator-label">À découvrir aussi</span>
+      <div class="une-separator-line"></div>
+    </div>
+
+
+    <!-- Grille secondaire — générée depuis ARTICLES par news-render.js -->
+    <div id="actuGrilleSecondaire" class="actu-grid-sec reveal" style="transition-delay:0.1s">
+      <!-- Contenu injecté dynamiquement -->
+    </div>
+
+
+    <!-- Archives — se remplit automatiquement dès le 5e article -->
+    <div id="actuListWrapper" class="actu-list-wrapper" style="display:none">
+      <div class="une-separator reveal">
+        <div class="une-separator-line"></div>
+        <span class="une-separator-label">Actualités précédentes</span>
+        <div class="une-separator-line"></div>
+      </div>
+
+      <div id="actuArchives" class="actu-list reveal" style="transition-delay:0.15s">
+        <!-- Contenu injecté dynamiquement -->
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNIQUÉS OFFICIELS -->
+  <section id="communiques" class="section">
+    <div class="reveal">
+      <p class="section-label">Publications officielles</p>
+      <h2 class="section-title">Communiqués <span class="accent">officiels</span></h2>
+    </div>
+
+    <div class="communiques-list reveal" style="transition-delay:0.1s">
+
+      <div class="communique-item">
+        <div class="communique-icon">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+
+        <div class="communique-body">
+          <p class="communique-titre">
+            Calendrier des examens du 2e trimestre 2025-2026
+          </p>
+
+          <div class="communique-meta">
+            <span><i class="fa-regular fa-calendar"></i> 12 mars 2026</span>
+            <span><i class="fa-solid fa-tag"></i> Académique</span>
+          </div>
+        </div>
+
+        <a href="#" class="communique-dl">
+          <i class="fa-solid fa-download"></i> Télécharger
+        </a>
+      </div>
+
+
+      <div class="communique-item">
+        <div class="communique-icon">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+
+        <div class="communique-body">
+          <p class="communique-titre">
+            Résultats officiels du Baccalauréat 2025 — LIDD
+          </p>
+
+          <div class="communique-meta">
+            <span><i class="fa-regular fa-calendar"></i> 22 juillet 2025</span>
+            <span><i class="fa-solid fa-tag"></i> Baccalauréat</span>
+          </div>
+        </div>
+
+        <a href="#" class="communique-dl">
+          <i class="fa-solid fa-download"></i> Télécharger
+        </a>
+      </div>
+
+
+      <div class="communique-item">
+        <div class="communique-icon">
+          <i class="fa-solid fa-bullhorn"></i>
+        </div>
+
+        <div class="communique-body">
+          <p class="communique-titre">
+            Note de service — Conditions d'admission 2026-2027
+          </p>
+
+          <div class="communique-meta">
+            <span><i class="fa-regular fa-calendar"></i> 1er mai 2026</span>
+            <span><i class="fa-solid fa-tag"></i> Admission</span>
+          </div>
+        </div>
+
+        <a href="#" class="communique-dl">
+          <i class="fa-solid fa-download"></i> Télécharger
+        </a>
+      </div>
+
+
+      <div class="communique-item">
+        <div class="communique-icon">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+
+        <div class="communique-body">
+          <p class="communique-titre">
+            Règlement intérieur — Année scolaire 2025-2026
+          </p>
+
+          <div class="communique-meta">
+            <span><i class="fa-regular fa-calendar"></i> 6 janvier 2026</span>
+            <span><i class="fa-solid fa-tag"></i> Règlement</span>
+          </div>
+        </div>
+
+        <a href="#" class="communique-dl">
+          <i class="fa-solid fa-download"></i> Télécharger
+        </a>
+      </div>
+
+
+      <div class="communique-item">
+        <div class="communique-icon">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <div class="communique-body">
+          <p class="communique-titre">
+            Palmarès officiel — Meilleurs élèves par série 2024
+          </p>
+
+          <div class="communique-meta">
+            <span><i class="fa-regular fa-calendar"></i> 16 juillet 2024</span>
+            <span><i class="fa-solid fa-tag"></i> Palmarès</span>
+          </div>
+        </div>
+
+        <a href="#" class="communique-dl">
+          <i class="fa-solid fa-download"></i> Télécharger
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CALENDRIER MENSUEL INTERACTIF -->
+  <section id="calendrier" class="section">
+    <div class="reveal">
+      <p class="section-label">Planning</p>
+      <h2 class="section-title">Calendrier <span class="accent">scolaire</span></h2>
+
+      <p style="font-size:0.95rem;line-height:1.75;color:var(--gris-l);max-width:600px;margin-top:14px;">
+        Examens, événements et temps forts de l'année scolaire. Cliquez sur une date pour voir le détail.
+      </p>
+    </div>
+
+
+    <div class="cal-layout reveal" style="transition-delay:0.1s">
+
+      <div>
+        <div class="cal-widget" id="calWidget">
+
+          <div class="cal-header">
+            <button class="cal-nav" id="calPrev" aria-label="Mois précédent">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <span class="cal-month-label" id="calMonthLabel"></span>
+
+            <button class="cal-nav" id="calNext" aria-label="Mois suivant">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="cal-weekdays">
+            <div class="cal-wd">Lu</div>
+            <div class="cal-wd">Ma</div>
+            <div class="cal-wd">Me</div>
+            <div class="cal-wd">Je</div>
+            <div class="cal-wd">Ve</div>
+            <div class="cal-wd">Sa</div>
+            <div class="cal-wd">Di</div>
+          </div>
+
+          <div class="cal-grid" id="calGrid"></div>
+
+        </div>
+
+
+        <!-- Légende -->
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--gris);">
+            <span style="width:12px;height:12px;border-radius:50%;background:var(--vert);flex-shrink:0"></span>
+            Examen / Bac
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--gris);">
+            <span style="width:12px;height:12px;border-radius:50%;background:var(--jaune);flex-shrink:0"></span>
+            Culturel
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--gris);">
+            <span style="width:12px;height:12px;border-radius:50%;background:var(--rouge);flex-shrink:0"></span>
+            Sportif
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--gris);">
+            <span style="width:12px;height:12px;border-radius:50%;background:#0a6899;flex-shrink:0"></span>
+            Administratif
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- Panel événement -->
+      <div class="cal-event-panel" id="calPanel">
+
+        <p class="cal-event-panel-title">
+          <i class="fa-solid fa-calendar-day"></i> Événements du jour
+        </p>
+
+        <div id="calPanelContent">
+          <div class="cal-event-empty">
+            <i class="fa-regular fa-calendar-xmark"></i>
+            <p>Sélectionnez une date pour voir les événements.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CTA -->
+  <section id="page-cta">
+    <div class="page-cta-bg-img"></div>
+    <div class="page-cta-overlay"></div>
+
+    <p class="page-cta-title">Candidater au LIDD</p>
+
+    <p class="page-cta-sub">
+      Admission sur dossier BEPC, moyenne minimale 14/20. Sélection nationale, gratuité complète.
+    </p>
+
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn-yellow-solid">
+        Candidater <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <a href="academie.html" class="btn-ghost-white">
+        Voir l'académie
+      </a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-bg-img"></div>
+
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-emblem">
+              <img
+                src="../assets/images/logos/logo-lidd-footer.png"
+                alt="Logo LIDD"
+              />
+            </div>
+
+            <div class="footer-brand-name">
+              <strong>LIDD</strong>
+              <span>Djambala · Congo</span>
+            </div>
+          </div>
+
+          <p class="footer-col-desc">
+            Établissement secondaire d'excellence créé en 2013 dans le cadre de la municipalisation accélérée du département des Plateaux.
+          </p>
+
+          <p class="footer-devise">
+            Travail · Discipline · Réussite
+          </p>
+        </div>
+
+
+        <div class="footer-col">
+          <p class="footer-col-title">Navigation</p>
+
+          <ul>
+            <li><a href="etablissement.html"><i class="fa-solid fa-chevron-right"></i>Établissement</a></li>
+            <li><a href="academie.html"><i class="fa-solid fa-chevron-right"></i>Académie</a></li>
+            <li><a href="vie-scolaire.html"><i class="fa-solid fa-chevron-right"></i>Vie scolaire</a></li>
+            <li><a href="organisation.html"><i class="fa-solid fa-chevron-right"></i>Organisation</a></li>
+            <li><a href="actualites.html"><i class="fa-solid fa-chevron-right"></i>Actualités</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+
+
+        <div class="footer-col">
+          <p class="footer-col-title">Communauté</p>
+
+          <ul>
+            <li><a href="../alumni/accueil.html"><i class="fa-solid fa-chevron-right"></i>Anciens élèves</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Promotions</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Témoignages</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Partenaires</a></li>
+          </ul>
+        </div>
+
+
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Djambala, Département des Plateaux, République du Congo</span>
+          </div>
+
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>contact@lidd-djambala.cg</span>
+          </div>
+
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>
+              <strong>Proviseur :</strong><br>
+              Jean Adélard Mpaka
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="footer-bottom">
+      <span>© 2025 Lycée Inter-Départemental de Djambala. Tous droits réservés.</span>
+
+      <div class="footer-tricolor">
+        <span style="background:var(--vert)"></span>
+        <span style="background:var(--jaune)"></span>
+        <span style="background:var(--rouge)"></span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- VIDEO LIGHTBOX -->
+  <div id="actuVideoLightbox" aria-hidden="true">
+    <div class="avlb-inner">
+
+      <button
+        class="avlb-close"
+        id="avlbClose"
+        type="button"
+        aria-label="Fermer la vidéo"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!--
+        Conteneur neutre du lecteur.
+        actualites.js créera ici :
+        - un iframe YouTube
+        - ou un élément <video> local
+      -->
+      <div
+        id="avlbPlayer"
+        class="avlb-player"
+        aria-live="polite"
+      ></div>
+
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../js/articles-data.js"></script>
+  <script src="../js/news-render.js"></script>
+  <script>
+    /*
+     * Génère "À la une", la grille secondaire et les archives
+     * à partir de ARTICLES, AVANT que actualites.js ne cherche
+     * les cartes vidéo dans le DOM (data-video-type, etc.).
+     */
+    NewsRender.renderUne('unePrincipale');
+    NewsRender.renderGrilleSecondaire('actuGrilleSecondaire', { count: 3 });
+    NewsRender.renderArchives('actuArchives', 'actuListWrapper');
+  </script>
+  <script src="../js/vib-player.js"></script>
+  <script src="../js/actualites.js"></script>
+
+</body>
+</html>

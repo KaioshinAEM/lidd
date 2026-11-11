@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — LIDD</title>
+  <meta name="description" content="Article du Lycée Inter-Départemental de Djambala." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/article.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="../index.html">
+      <div class="nav-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+      <div class="nav-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Accueil</a><div class="nav-sep"></div>
+      <a href="etablissement.html">Établissement</a><div class="nav-sep"></div>
+      <a href="academie.html">Académie</a><div class="nav-sep"></div>
+      <a href="vie-scolaire.html">Vie scolaire</a><div class="nav-sep"></div>
+      <a href="organisation.html">Organisation</a><div class="nav-sep"></div>
+      <a href="actualites.html" class="active">Actualités</a><div class="nav-sep"></div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button id="burger" aria-label="Menu"><div class="burger-lines"><span></span><span></span></div></button>
+  </nav>
+  <div id="nav-overlay"></div>
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD</strong>
+      <div class="mobile-nav-close" id="mobileNavClose"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <a href="../index.html"><i class="fa-solid fa-house"></i>Accueil</a>
+    <a href="etablissement.html"><i class="fa-solid fa-landmark"></i>Établissement</a>
+    <a href="academie.html"><i class="fa-solid fa-graduation-cap"></i>Académie</a>
+    <a href="vie-scolaire.html"><i class="fa-solid fa-futbol"></i>Vie scolaire</a>
+    <a href="organisation.html"><i class="fa-solid fa-sitemap"></i>Organisation</a>
+    <a href="actualites.html" class="active"><i class="fa-solid fa-newspaper"></i>Actualités</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </div>
+
+  <!-- ARTICLE -->
+  <main id="article-wrap">
+    <nav class="art-breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="actualites.html">Actualités</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span id="artBreadTitle">Article</span>
+    </nav>
+    <div id="artContent">
+      <!-- Contenu injecté par JS -->
+      <div style="text-align:center;padding:60px 0">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem;color:var(--vert)"></i>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIDEO LIGHTBOX -->
+  <div id="videoLightbox">
+    <div class="vlb-inner">
+      <span class="vlb-close" id="vlbClose"><i class="fa-solid fa-xmark"></i></span>
+      <div id="vlbPlayer" class="vlb-player"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-bg-img"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-emblem"><img src="../assets/images/logos/logo-lidd-footer.png" alt="Logo LIDD" /></div>
+            <div class="footer-brand-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+          </div>
+          <p class="footer-col-desc">Établissement secondaire d'excellence créé en 2013 dans le cadre de la municipalisation accélérée du département des Plateaux.</p>
+          <p class="footer-devise">Travail · Discipline · Réussite</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Navigation</p>
+          <ul>
+            <li><a href="etablissement.html"><i class="fa-solid fa-chevron-right"></i>Établissement</a></li>
+            <li><a href="academie.html"><i class="fa-solid fa-chevron-right"></i>Académie</a></li>
+            <li><a href="vie-scolaire.html"><i class="fa-solid fa-chevron-right"></i>Vie scolaire</a></li>
+            <li><a href="organisation.html"><i class="fa-solid fa-chevron-right"></i>Organisation</a></li>
+            <li><a href="actualites.html"><i class="fa-solid fa-chevron-right"></i>Actualités</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Communauté</p>
+          <ul>
+            <li><a href="../alumni/accueil.html"><i class="fa-solid fa-chevron-right"></i>Anciens élèves</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Promotions</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Témoignages</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Djambala, Département des Plateaux, République du Congo</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>contact@lidd-djambala.cg</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-user-tie"></i><span><strong>Proviseur :</strong><br>Jean Adélard Mpaka</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Lycée Inter-Départemental de Djambala. Tous droits réservés.</span>
+      <div class="footer-tricolor">
+        <span style="background:#1B7A3E"></span>
+        <span style="background:#F2B705"></span>
+        <span style="background:#C0392B"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/articles-data.js"></script>
+  <script src="../js/vib-player.js"></script>
+  <script src="../js/article.js"></script>
+</body>
+</html>

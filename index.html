@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- ============================================================
+    SÉCURITÉ — En-têtes appliqués via meta (les équivalents HTTP
+    réels seront posés au niveau du serveur / GitHub Pages config)
+    ============================================================ -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://kit.fontawesome.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://ka-f.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://ka-f.fontawesome.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+
+<!-- ============================================================
+     SEO PRINCIPAL
+     ============================================================ -->
+<title>Lycée Inter-Départemental de Djambala (LIDD) — Travail, Discipline, Réussite</title>
+<meta name="description" content="Site officiel du Lycée Inter-Départemental de Djambala (LIDD), établissement public d'excellence au Congo-Brazzaville depuis 2013. Internat, séries A, C et D, 100% de réussite au Baccalauréat. Découvrez notre histoire, notre académie et notre vie scolaire.">
+<meta name="keywords" content="Lycée Inter-Départemental de Djambala, LIDD, Djambala, Plateaux, Congo, lycée d'excellence, internat Congo, Baccalauréat Congo, établissement public, lycée interdépartemental, enseignement secondaire Congo, série A, série C, série D">
+<meta name="author" content="Lycée Inter-Départemental de Djambala">
+<meta name="generator" content="HTML5, CSS3, JavaScript natif">
+<meta name="theme-color" content="#1B7A3E">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://www.anzalidev.github.io/lidd/">
+
+<!-- ============================================================
+     OPEN GRAPH / RÉSEAUX SOCIAUX
+     ============================================================ -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lycée Inter-Départemental de Djambala">
+<meta property="og:title" content="Lycée Inter-Départemental de Djambala (LIDD) — Travail, Discipline, Réussite">
+<meta property="og:description" content="Établissement public d'excellence à Djambala, Congo-Brazzaville. Internat structurant, 100% de réussite au Bac, brassage des 15 départements du pays depuis 2013.">
+<meta property="og:image" content="https://www.anzalidev.github.io/lidd/assets/images/hero/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Campus du Lycée Inter-Départemental de Djambala">
+<meta property="og:url" content="https://www.anzalidev.github.io/lidd/">
+<meta property="og:locale" content="fr_CG">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lycée Inter-Départemental de Djambala (LIDD)">
+<meta name="twitter:description" content="Établissement public d'excellence à Djambala, Congo-Brazzaville. Travail, Discipline, Réussite depuis 2013.">
+<meta name="twitter:image" content="https://www.anzalidev.github.io/lidd/assets/images/hero/og-cover.jpg">
+
+<!-- ============================================================
+     ICÔNES & MANIFESTE
+     ============================================================ -->
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LIDD">
+
+<!-- ============================================================
+     POLICES — préconnexion + chargement optimisé
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 (kit chargé en self-hosted recommandé en production ; CDN ici en attendant) -->
+<script defer src="https://kit.fontawesome.com/REMPLACER-PAR-VOTRE-KIT-ID.js" crossorigin="anonymous"></script>
+
+<!-- ============================================================
+     FEUILLES DE STYLE — ordre de cascade voulu
+     ============================================================ -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="stylesheet" href="css/index.css">
+
+<!-- ============================================================
+     DONNÉES STRUCTURÉES — schema.org JSON-LD
+     Sources vérifiées : note de service n°01002/MEPSA-CAB-DGES-DLEG
+     du 09/10/2013 ; premiers cours le 07/01/2014 ; superficie 16 ha
+     ============================================================ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "School",
+  "name": "Lycée Inter-Départemental de Djambala",
+  "alternateName": "LIDD",
+  "url": "https://www.anzalidev.github.io/lidd/",
+  "logo": "https://www.anzalidev.github.io/lidd/assets/images/logos/logo.png",
+  "image": "https://www.anzalidev.github.io/lidd/assets/images/hero/og-cover.jpg",
+  "description": "Établissement public secondaire d'excellence au Congo-Brazzaville, fondé en 2013, fonctionnant en internat et accueillant des élèves des quinze départements du pays.",
+  "foundingDate": "2013-10-09",
+  "areaServed": "Congo-Brazzaville",
+  "slogan": "Travail, Discipline, Réussite",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Djambala",
+    "addressRegion": "Plateaux",
+    "addressCountry": "CG"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "-2.5447",
+    "longitude": "14.7533"
+  },
+  "telephone": "",
+  "sameAs": []
+}
+</script>
+</head>
+
+<body>
+  <!-- ============================================================
+       SPLASH SCREEN
+  ============================================================ -->
+  <div id="splash">
+    <div class="splash-orb o1"></div>
+    <div class="splash-orb o2"></div>
+    <div class="splash-orb o3"></div>
+
+    <div class="splash-logo">
+      <img src="assets/images/logos/logo-lidd.png" alt="Logo LIDD" />
+    </div>
+    <p class="splash-subtitle">Lycée Inter-Départemental de Djambala</p>
+
+    <div class="juggle-wrap" id="juggleWrap">
+      <div class="ball-orbit"><div class="ball b1"></div></div>
+      <div class="ball-orbit"><div class="ball b2"></div></div>
+      <div class="ball-orbit"><div class="ball b3"></div></div>
+      <div class="ball-orbit"><div class="ball b4"></div></div>
+      <div class="ball-orbit"><div class="ball b5"></div></div>
+      <div class="juggle-pct" id="jugglePct">0%</div>
+    </div>
+
+    <p style="position:relative;z-index:2;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gris-l);">
+      Travail &bull; Discipline &bull; Réussite
+    </p>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <a class="nav-brand" href="index.html">
+      <div class="nav-emblem">
+        <img src="assets/images/logos/logo-lidd.png" alt="Logo LIDD" />
+      </div>
+      <div class="nav-name">
+        <strong>LIDD</strong>
+        <span>Djambala · Congo</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html" class="active">Accueil</a>
+      <div class="nav-sep"></div>
+      <a href="pages/etablissement.html">Établissement</a>
+      <div class="nav-sep"></div>
+      <a href="pages/academie.html">Académie</a>
+      <div class="nav-sep"></div>
+      <a href="pages/vie-scolaire.html">Vie scolaire</a>
+      <div class="nav-sep"></div>
+      <a href="pages/organisation.html">Organisation</a>
+      <div class="nav-sep"></div>
+      <a href="pages/actualites.html">Actualités</a>
+      <div class="nav-sep"></div>
+      <a href="pages/contact.html">Contact</a>
+    </div>
+
+    <button id="burger" aria-label="Menu">
+      <div class="burger-lines"><span></span><span></span></div>
+    </button>
+  </nav>
+
+  <div id="nav-overlay"></div>
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD</strong>
+      <div class="mobile-nav-close" id="mobileNavClose"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <a href="index.html" class="active"><i class="fa-solid fa-house"></i>Accueil</a>
+    <a href="pages/etablissement.html"><i class="fa-solid fa-landmark"></i>Établissement</a>
+    <a href="pages/academie.html"><i class="fa-solid fa-graduation-cap"></i>Académie</a>
+    <a href="pages/vie-scolaire.html"><i class="fa-solid fa-futbol"></i>Vie scolaire</a>
+    <a href="pages/organisation.html"><i class="fa-solid fa-sitemap"></i>Organisation</a>
+    <a href="pages/actualites.html"><i class="fa-solid fa-newspaper"></i>Actualités</a>
+    <a href="pages/contact.html"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">République du Congo · Djambala</p>
+      <h1 class="hero-title">Lycée Inter-Départemental de Djambala</h1>
+      <p class="hero-slogan">Un établissement au service de la formation et de la réussite des élèves.</p>
+      <div class="hero-btns">
+        <a href="pages/etablissement.html" class="btn-primary">
+          <i class="fa-solid fa-arrow-right"></i>
+          Découvrir l'établissement
+        </a>
+        <a href="pages/contact.html" class="btn-yellow-solid">
+          Candidater
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Défiler</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+
+    <div class="hero-wave">
+      <svg viewBox="0 0 1600 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C300,90 700,0 1000,30 C1300,60 1500,20 1600,35 L1600,90 L0,90 Z" fill="#1B7A3E"/>
+        <path d="M0,55 C300,100 700,20 1000,48 C1300,75 1500,40 1600,52 L1600,90 L0,90 Z" fill="#F2B705"/>
+        <path d="M0,68 C300,108 700,40 1000,62 C1300,85 1500,58 1600,66 L1600,90 L0,90 Z" fill="#C0392B"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROVISEUR
+  ============================================================ -->
+  <section id="proviseur" class="section">
+    <div class="reveal">
+      <p class="section-label">Direction</p>
+      <h2 class="section-title">Le mot du <span class="accent">Proviseur</span></h2>
+    </div>
+
+    <div class="proviseur-grid">
+      <div class="proviseur-photo-wrap reveal" style="transition-delay:0.1s">
+        <img
+          src="assets/images/proviseur/proviseur.jpg"
+          alt="Jean Adélard Mpaka — Proviseur du LIDD"
+          class="proviseur-photo"
+        />
+        <div class="proviseur-overlay">
+          <span class="proviseur-label-badge"><i class="fa-solid fa-user-tie"></i> Proviseur</span>
+          <p class="proviseur-name">Jean Adélard Mpaka</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.2s">
+        <p class="proviseur-quote">
+          Depuis sa création, le Lycée Inter-Départemental de Djambala a pour mission d'offrir aux élèves un cadre propice aux apprentissages, à la discipline et à l'épanouissement personnel.
+        </p>
+        <p class="proviseur-text">
+          Le LIDD accueille des élèves issus de différents départements de la République du Congo et veille à leur offrir les mêmes conditions d'apprentissage et d'accompagnement. La qualité de la formation repose sur l'engagement du personnel enseignant, administratif et d'encadrement, ainsi que sur l'implication des élèves dans leur parcours scolaire. Au-delà des résultats académiques, l'établissement accorde une place importante à la vie collective, aux activités sportives et culturelles, au respect des règles et au développement du sens des responsabilités. Chaque élève est ainsi appelé à construire progressivement son projet d'avenir, avec le soutien de l'ensemble de la communauté scolaire.
+        </p>
+        <a href="pages/etablissement.html" class="btn-ghost">
+          Lire le message complet
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PILIERS D'EXCELLENCE
+  ============================================================ -->
+  <section id="piliers" class="section">
+    <div class="reveal">
+      <p class="section-label">Notre identité</p>
+      <h2 class="section-title">Les piliers de <span class="accent">l'excellence</span></h2>
+      <p class="section-intro">Trois dimensions fondamentales qui définissent ce que signifie être élève du LIDD.</p>
+    </div>
+
+    <div class="piliers-grid">
+
+      <div class="pilier-card reveal" style="transition-delay:0.1s">
+        <h3 class="pilier-title"><i class="fa-solid fa-graduation-cap"></i> Exigence académique</h3>
+        <div class="pilier-frame">
+          <div class="pilier-inner">
+            <div class="pilier-bg" style="background-image:url('assets/images/piliers/excellence-academique.jpg')"></div>
+          </div>
+        </div>
+        <p class="pilier-desc">Un enseignement organisé autour des séries proposées au lycée et visant une préparation sérieuse aux examens nationaux et à la poursuite des études.</p>
+        <a href="pages/academie.html" class="pilier-arrow">Voir l'académie <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pilier-card reveal" style="transition-delay:0.2s">
+        <h3 class="pilier-title"><i class="fa-solid fa-futbol"></i> Vie scolaire dynamique</h3>
+        <div class="pilier-frame">
+          <div class="pilier-inner">
+            <div class="pilier-bg" style="background-image:url('assets/images/piliers/vie-scolaire.jpg')"></div>
+          </div>
+        </div>
+        <p class="pilier-desc">Des activités sportives, culturelles et éducatives complètent les enseignements et favorisent le développement des compétences et de l'esprit collectif.</p>
+        <a href="pages/vie-scolaire.html" class="pilier-arrow">Découvrir la vie <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="pilier-card reveal" style="transition-delay:0.3s">
+        <h3 class="pilier-title"><span class="flag-emoji">🇨🇬</span> Brassage national</h3>
+        <div class="pilier-frame">
+          <div class="pilier-inner">
+            <div class="pilier-bg" style="background-image:url('assets/images/piliers/encadrement.jpg')"></div>
+          </div>
+        </div>
+        <p class="pilier-desc">Le LIDD réunit des élèves provenant de différents départements du Congo. Cette diversité contribue à l'ouverture d'esprit, au respect mutuel et à la construction d'une véritable communauté scolaire.</p>
+        <a href="pages/etablissement.html" class="pilier-arrow">Notre histoire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACTUALITÉS
+  ============================================================ -->
+  <section id="actualites" class="section">
+    <div class="actu-header reveal">
+      <div>
+        <p class="section-label">Vie du lycée</p>
+        <h2 class="section-title">Actualités <span class="accent">récentes</span></h2>
+      </div>
+      <a href="pages/actualites.html" class="btn-ghost" style="flex-shrink:0">
+        Toutes les actualités
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="actu-slider-wrap reveal" style="transition-delay:0.15s">
+      <div class="actu-slides" id="actuSlides">
+        <!-- Slides générés dynamiquement depuis ARTICLES par news-render.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATISTIQUES
+  ============================================================ -->
+  <section id="stats" class="section section-bg">
+    <div class="section-bg-img"></div>
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <i class="fa-solid fa-people-group"></i>
+        <div class="stat-num"><span class="counter" data-target="13">0</span></div>
+        <p class="stat-label">Promotions</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.1s">
+        <i class="fa-solid fa-medal"></i>
+        <div class="stat-num"><span class="counter" data-target="100">0</span><span>%</span></div>
+        <p class="stat-label">Taux de réussite au bac</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.2s">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <div class="stat-num"><span class="counter" data-target="15">0</span></div>
+        <p class="stat-label">Départements représentés</p>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:0.3s">
+        <i class="fa-solid fa-flag"></i>
+        <div class="stat-num"><span class="counter" data-target="2013">1900</span></div>
+        <p class="stat-label">Année de création</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       UNE JOURNÉE AU LIDD — hover-driven photo swap
+  ============================================================ -->
+  <section id="journee" class="section">
+    <div class="reveal">
+      <p class="section-label">Vie interne</p>
+      <h2 class="section-title">Une journée <span class="accent">au LIDD</span></h2>
+      <p class="section-intro">La journée scolaire est organisée autour des temps d'apprentissage, des repas, des activités, du travail personnel et des moments de repos.</p>
+    </div>
+
+    <div class="journee-grid">
+      <div class="journee-img-wrap reveal" style="transition-delay:0.1s">
+        <!-- Image layers: one per timeline moment, fallback included -->
+        <div class="journee-img-layer active" data-img="reveil" style="background-image:url('assets/images/infrastrucutre/internat.jpg')"></div>
+        <div class="journee-img-layer" data-img="petitdej" style="background-image:url('assets/images/infrastrucutre/internat.jpg')"></div>
+        <div class="journee-img-layer" data-img="couleurs" style="background-image:url('assets/images/hero/3.jpg')"></div>
+        <div class="journee-img-layer" data-img="cours" style="background-image:url('assets/images/piliers/excellence-academique.jpg')"></div>
+        <div class="journee-img-layer" data-img="repas" style="background-image:url('assets/images/infrastrucutre/internat.jpg')"></div>
+        <div class="journee-img-layer" data-img="activites" style="background-image:url('assets/images/sport/football.jpg')"></div>
+        <div class="journee-img-layer" data-img="diner" style="background-image:url('assets/images/infrastrucutre/internat.jpg')"></div>
+        <div class="journee-img-layer" data-img="etudes" style="background-image:url('assets/images/piliers/encadrement.jpg')"></div>
+        <div class="journee-img-layer" data-img="couvrefeu" style="background-image:url('assets/images/infrastrucutre/internat.jpg')"></div>
+
+        <div class="journee-img-caption">
+          <p class="jic-time" id="jicTime">05h00</p>
+          <p class="jic-label" id="jicLabel">Réveil</p>
+        </div>
+        <div class="journee-badge"><i class="fa-solid fa-bed"></i> Internat complet</div>
+      </div>
+
+      <div class="timeline reveal" style="transition-delay:0.2s">
+        <div class="timeline-item active" data-target="reveil" data-time="05h00" data-label="Réveil">
+          <span class="t-time">05h00</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-bell"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Réveil</p><p class="t-desc">Début de la journée et préparation des élèves.</p></div>
+        </div>
+        <div class="timeline-item" data-target="petitdej" data-time="06h30" data-label="Petit-déjeuner">
+          <span class="t-time">06h30</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-mug-hot"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Petit-déjeuner</p><p class="t-desc">Temps de restauration avant le début des activités scolaires.</p></div>
+        </div>
+        <div class="timeline-item" data-target="couleurs" data-time="07h00" data-label="Levée des couleurs">
+          <span class="t-time">07h00</span>
+          <div class="t-icon-col"><div class="t-icon"><span class="flag-emoji" style="font-size:0.7rem">🇨🇬</span></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Levée des couleurs</p><p class="t-desc">Rassemblement, chant national et informations destinées à la communauté scolaire.</p></div>
+        </div>
+        <div class="timeline-item" data-target="cours" data-time="07h30" data-label="Cours">
+          <span class="t-time">07h30</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-book-open"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Cours du matin</p><p class="t-desc">Enseignements conformément aux programmes et aux emplois du temps des classes.</p></div>
+        </div>
+        <div class="timeline-item" data-target="repas" data-time="12h30" data-label="Déjeuner & repos">
+          <span class="t-time">12h30</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-utensils"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Déjeuner & repos</p><p class="t-desc">Pause de la mi-journée et temps de récupération.</p></div>
+        </div>
+        <div class="timeline-item" data-target="activites" data-time="15h00" data-label="Sport & activités">
+          <span class="t-time">15h00</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-futbol"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Sport (mar. & jeu.)</p><p class="t-desc">Séances sportives organisées dans le cadre de l'éducation physique et des activités de l'établissement.</p></div>
+        </div>
+        <div class="timeline-item" data-target="diner" data-time="19h00" data-label="Dîner">
+          <span class="t-time">19h00</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-bowl-food"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Dîner</p><p class="t-desc">Un temps consacré à la restauration.</p></div>
+        </div>
+        <div class="timeline-item" data-target="etudes" data-time="20h00" data-label="Études surveillées">
+          <span class="t-time">20h00</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-pen"></i></div><div class="t-icon-line"></div></div>
+          <div class="t-content"><p class="t-title">Études surveillées</p><p class="t-desc">Temps consacré au travail personnel ou de groupe.</p></div>
+        </div>
+        <div class="timeline-item" data-target="couvrefeu" data-time="22h00" data-label="Couvre-feu">
+          <span class="t-time">22h00</span>
+          <div class="t-icon-col"><div class="t-icon"><i class="fa-solid fa-moon"></i></div></div>
+          <div class="t-content"><p class="t-title">Couvre-feu</p><p class="t-desc">Fin des activités et respect des horaires de repos prévus par le règlement intérieur.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APPEL COMMUNAUTAIRE
+  ============================================================ -->
+  <section id="communaute" class="section-bg">
+    <div class="section-bg-img"></div>
+    <div class="section-bg-overlay"></div>
+    <div style="position:relative;z-index:2">
+      <p class="section-label on-dark" style="justify-content:center">Une communauté qui reste en lien</p>
+      <h2 class="communaute-title reveal">Consulter l'espace des anciens élèves</h2>
+      <p class="communaute-sub reveal" style="transition-delay:0.1s; margin-left:auto; margin-right:auto;">
+        Le parcours d'un élève ne s'arrête pas à la fin de sa scolarité au LIDD. La plateforme des anciens élèves permet de maintenir les liens entre les promotions, de partager les parcours et de préserver la mémoire de l'établissement.
+      </p>
+      <div class="communaute-btns reveal" style="transition-delay:0.2s">
+        <a href="alumni/annuaire.html" class="btn-yellow-solid">Découvrir l'annuaire<i class="fa-solid fa-arrow-right"></i></a>
+        <a href="alumni/inscription.html" class="btn-outline">Créer mon profil</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="footer-bg-img"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-emblem"><img src="assets/images/logos/logo-lidd-footer.png" alt="Logo LIDD" /></div>
+            <div class="footer-brand-name">
+              <strong>LIDD</strong>
+              <span>Djambala · Congo</span>
+            </div>
+          </div>
+          <p class="footer-col-desc">Établissement secondaire d'excellence créé en 2013 dans le cadre de la municipalisation accélérée du département des Plateaux.</p>
+          <p class="footer-devise">Travail · Discipline · Réussite</p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Navigation</p>
+          <ul>
+            <li><a href="pages/etablissement.html"><i class="fa-solid fa-chevron-right"></i>Établissement</a></li>
+            <li><a href="pages/academie.html"><i class="fa-solid fa-chevron-right"></i>Académie</a></li>
+            <li><a href="pages/vie-scolaire.html"><i class="fa-solid fa-chevron-right"></i>Vie scolaire</a></li>
+            <li><a href="pages/organisation.html"><i class="fa-solid fa-chevron-right"></i>Organisation</a></li>
+            <li><a href="pages/actualites.html"><i class="fa-solid fa-chevron-right"></i>Actualités</a></li>
+            <li><a href="pages/contact.html"><i class="fa-solid fa-chevron-right"></i>Contact & Admission</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Communauté</p>
+          <ul>
+            <li><a href="alumni/accueil.html"><i class="fa-solid fa-chevron-right"></i>Anciens élèves</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Promotions</a></li>
+            <li><a href="alumni/temoignages.html"><i class="fa-solid fa-chevron-right"></i>Témoignages</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Djambala, Département des Plateaux, République du Congo</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-user-tie"></i>
+            <span><strong>Proviseur :</strong><br>Jean Adélard Mpaka</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Lycée Inter-Départemental de Djambala. Tous droits réservés.</span>
+      <div class="footer-tricolor">
+        <span style="background:var(--vert)"></span>
+        <span style="background:var(--jaune)"></span>
+        <span style="background:var(--rouge)"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script src="js/articles-data.js"></script>
+  <script src="js/news-render.js"></script>
+  <script>
+    /*
+     * Génère le slider "Actualités récentes" à partir de
+     * ARTICLES, AVANT que index.js n'attache la navigation
+     * (boutons, autoplay) sur les slides.
+     */
+    NewsRender.renderHomeSlider('actuSlides', {
+      count: 3,
+      articleBasePath: 'pages/article.html'
+    });
+  </script>
+  <script src="js/index.js"></script>
+
+</body>
+</html>

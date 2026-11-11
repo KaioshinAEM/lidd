@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Académie — LIDD | Lycée Inter-Départemental de Djambala</title>
+  <meta name="description" content="L'académie du LIDD : cycles, séries A, C et D, matières, emplois du temps, orientation et carte des promotions par département." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="../css/academie.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="../index.html">
+      <div class="nav-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+      <div class="nav-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Accueil</a><div class="nav-sep"></div>
+      <a href="etablissement.html">Établissement</a><div class="nav-sep"></div>
+      <a href="academie.html" class="active">Académie</a><div class="nav-sep"></div>
+      <a href="vie-scolaire.html">Vie scolaire</a><div class="nav-sep"></div>
+      <a href="organisation.html">Organisation</a><div class="nav-sep"></div>
+      <a href="actualites.html">Actualités</a><div class="nav-sep"></div>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button id="burger" aria-label="Menu"><div class="burger-lines"><span></span><span></span></div></button>
+  </nav>
+  <div id="nav-overlay"></div>
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD</strong>
+      <div class="mobile-nav-close" id="mobileNavClose"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <a href="../index.html"><i class="fa-solid fa-house"></i>Accueil</a>
+    <a href="etablissement.html"><i class="fa-solid fa-landmark"></i>Établissement</a>
+    <a href="academie.html" class="active"><i class="fa-solid fa-graduation-cap"></i>Académie</a>
+    <a href="vie-scolaire.html"><i class="fa-solid fa-futbol"></i>Vie scolaire</a>
+    <a href="organisation.html"><i class="fa-solid fa-sitemap"></i>Organisation</a>
+    <a href="actualites.html"><i class="fa-solid fa-newspaper"></i>Actualités</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section id="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <p class="page-breadcrumb">
+        <a href="../index.html">Accueil</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Académie</span>
+      </p>
+      <h1 class="page-hero-title">L'académie du LIDD</h1>
+      <p class="page-hero-sub">Organisation du parcours de la Seconde à la Terminale.</p>
+    </div>
+  </section>
+
+  <!-- CYCLES -->
+  <section id="cycles" class="section">
+    <div class="reveal">
+      <p class="section-label">Structure</p>
+      <h2 class="section-title">Les <span class="accent">cycles</span> secondaires</h2>
+      <p class="section-intro">Le LIDD organise son enseignement secondaire autour des différents niveaux de formation et des séries proposées au Baccalauréat. L'objectif est de fournir aux élèves un enseignement structuré et une préparation progressive aux examens et aux études supérieures.</p>
+    </div>
+    <div class="cycles-grid">
+      <div class="cycle-card reveal" style="transition-delay:0.1s">
+        <div class="cycle-num">1</div>
+        <p class="cycle-name">Seconde</p>
+        <span class="cycle-badge">Tronc commun</span>
+        <p class="cycle-desc">La classe de Seconde constitue une étape d'adaptation et de consolidation des acquis. Elle permet aux élèves de poursuivre leur formation dans les différentes disciplines avant leur orientation vers les séries proposées.</p>
+      </div>
+      <div class="cycle-card reveal" style="transition-delay:0.2s">
+        <div class="cycle-num">2</div>
+        <p class="cycle-name">Première</p>
+        <span class="cycle-badge">Orientation par série</span>
+        <p class="cycle-desc">La classe de Première approfondit les enseignements propres à la série choisie. Les élèves développent leurs connaissances et commencent à se préparer plus directement aux exigences de la classe de terminale.</p>
+      </div>
+      <div class="cycle-card reveal" style="transition-delay:0.3s">
+        <div class="cycle-num">3</div>
+        <p class="cycle-name">Terminale</p>
+        <span class="cycle-badge">Baccalauréat</span>
+        <p class="cycle-desc">La Terminale constitue l'année de préparation au Baccalauréat. Les enseignements, les devoirs, les révisions et les évaluations permettent aux élèves de consolider leurs acquis en vue de l'examen national.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÉRIES -->
+  <section id="series" class="section">
+    <div class="reveal">
+      <p class="section-label">Filières</p>
+      <h2 class="section-title">Les <span class="accent">séries</span> proposées</h2>
+      <p class="section-intro">Trois séries au Baccalauréat, chacune avec ses disciplines phares et ses débouchés.</p>
+    </div>
+    <div class="series-tabs reveal" style="transition-delay:0.1s">
+      <button class="serie-tab active" data-serie="A">Série A — Littéraire</button>
+      <button class="serie-tab" data-serie="C">Série C — Scientifique renforcée</button>
+      <button class="serie-tab" data-serie="D">Série D — Sciences générales</button>
+    </div>
+
+    <!-- Série A -->
+    <div class="serie-panel active" data-panel="A">
+      <div class="serie-info reveal">
+        <h3>Série A</h3>
+        <span class="serie-tag"><i class="fa-solid fa-book-open"></i>Littéraire</span>
+        <p>La série A développe les capacités d'expression, d'analyse, d'argumentation et de réflexion. Elle convient notamment aux élèves qui souhaitent poursuivre des études dans les domaines du droit, des sciences humaines, de la communication, des lettres ou des sciences politiques.</p>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="matieres-grid">
+          <div class="matiere-item"><i class="fa-solid fa-feather"></i><span class="matiere-name">Philosophie</span><span class="matiere-coeff">Coeff. 4</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-language"></i><span class="matiere-name">Français</span><span class="matiere-coeff">Coeff. 4</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-earth-americas"></i><span class="matiere-name">Histoire-Géographie</span><span class="matiere-coeff">Coeff. 3</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-comments"></i><span class="matiere-name">Anglais</span><span class="matiere-coeff">Coeff. 3</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-comments"></i><span class="matiere-name">Espagnol</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-calculator"></i><span class="matiere-name">Mathématiques</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-comments"></i><span class="matiere-name">Russe</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-dumbbell"></i><span class="matiere-name">EPS</span><span class="matiere-coeff">Coeff. 1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Série C -->
+    <div class="serie-panel" data-panel="C">
+      <div class="serie-info reveal">
+        <h3>Série C</h3>
+        <span class="serie-tag"><i class="fa-solid fa-flask"></i>Scientifique renforcée</span>
+        <p>La série C accorde une place importante aux mathématiques et aux sciences physiques. Elle prépare les élèves à des études supérieures nécessitant une bonne maîtrise du raisonnement scientifique et du calcul.</p>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="matieres-grid">
+          <div class="matiere-item"><i class="fa-solid fa-calculator"></i><span class="matiere-name">Mathématiques</span><span class="matiere-coeff">Coeff. 5</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-atom"></i><span class="matiere-name">Physique-Chimie</span><span class="matiere-coeff">Coeff. 5</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-language"></i><span class="matiere-name">Français</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-comments"></i><span class="matiere-name">Anglais</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-feather"></i><span class="matiere-name">Philosophie</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-earth-americas"></i><span class="matiere-name">Histoire-Géographie</span><span class="matiere-coeff">Coeff. 1</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-seedling"></i><span class="matiere-name">SVT</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-dumbbell"></i><span class="matiere-name">EPS</span><span class="matiere-coeff">Coeff. 1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Série D -->
+    <div class="serie-panel" data-panel="D">
+      <div class="serie-info reveal">
+        <h3>Série D</h3>
+        <span class="serie-tag"><i class="fa-solid fa-seedling"></i> Sciences générales & naturelles</span>
+        <p>La série D associe les mathématiques, les sciences physiques et les sciences de la vie et de la Terre. Elle peut notamment conduire vers des études dans les domaines de la santé, de la biologie, de l'agronomie et des sciences.</p>
+      </div>
+      <div class="reveal" style="transition-delay:0.15s">
+        <div class="matieres-grid">
+          <div class="matiere-item"><i class="fa-solid fa-calculator"></i><span class="matiere-name">Mathématiques</span><span class="matiere-coeff">Coeff. 4</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-seedling"></i><span class="matiere-name">SVT</span><span class="matiere-coeff">Coeff. 4</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-atom"></i><span class="matiere-name">Physique-Chimie</span><span class="matiere-coeff">Coeff. 3</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-language"></i><span class="matiere-name">Français</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-comments"></i><span class="matiere-name">Anglais</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-feather"></i><span class="matiere-name">Philosophie</span><span class="matiere-coeff">Coeff. 2</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-earth-americas"></i><span class="matiere-name">Histoire-Géographie</span><span class="matiere-coeff">Coeff. 1</span></div>
+          <div class="matiere-item"><i class="fa-solid fa-dumbbell"></i><span class="matiere-name">EPS</span><span class="matiere-coeff">Coeff. 1</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOIS DU TEMPS -->
+  <section id="emplois" class="section">
+    <div class="reveal">
+      <p class="section-label">Organisation</p>
+      <h2 class="section-title">Emplois <span class="accent">du temps</span></h2>
+      <p class="section-intro">Les emplois du temps sont établis pour chaque classe et peuvent être actualisés.</p>
+    </div>
+
+    <div class="edt-tabs reveal" style="transition-delay:0.1s">
+      <button class="edt-tab active" data-edt="2nde1">Seconde 1</button>
+      <button class="edt-tab" data-edt="2nde2">Seconde 2</button>
+      <button class="edt-tab" data-edt="2nde3">Seconde 3</button>
+      <button class="edt-tab" data-edt="1ereA">Première A</button>
+      <button class="edt-tab" data-edt="1ereD">Première D</button>
+      <button class="edt-tab" data-edt="TleA">Terminale A</button>
+      <button class="edt-tab" data-edt="TleC">Terminale C</button>
+      <button class="edt-tab" data-edt="TleD">Terminale D</button>
+    </div>
+
+    <!-- Seconde 1 -->
+    <div class="edt-panel active" data-panel="2nde1">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Français</td><td>Maths</td><td>Anglais</td><td>Maths</td><td>Français</td><td>Hist-Géo</td></tr>
+            <tr><td>09h30</td><td>Hist-Géo</td><td>Physique</td><td>SVT</td><td>Physique</td><td>Anglais</td><td>Philosophie</td></tr>
+            <tr><td>11h30</td><td>SVT</td><td>Français</td><td>Maths</td><td>SVT</td><td>Philo</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Anglais</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Seconde 2 -->
+    <div class="edt-panel" data-panel="2nde2">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Maths</td><td>Français</td><td>SVT</td><td>Anglais</td><td>Maths</td><td>Hist-Géo</td></tr>
+            <tr><td>09h30</td><td>Physique</td><td>Hist-Géo</td><td>Physique</td><td>Maths</td><td>SVT</td><td>Philosophie</td></tr>
+            <tr><td>11h30</td><td>Anglais</td><td>SVT</td><td>Français</td><td>Philo</td><td>Français</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Hist-Géo</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Seconde 3 -->
+    <div class="edt-panel" data-panel="2nde3">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>SVT</td><td>Anglais</td><td>Maths</td><td>Français</td><td>Physique</td><td>Hist-Géo</td></tr>
+            <tr><td>09h30</td><td>Maths</td><td>Physique</td><td>Hist-Géo</td><td>SVT</td><td>Maths</td><td>Philosophie</td></tr>
+            <tr><td>11h30</td><td>Français</td><td>Maths</td><td>Anglais</td><td>Physique</td><td>Anglais</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Philo</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Première A -->
+    <div class="edt-panel" data-panel="1ereA">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Philosophie</td><td>Français</td><td>Hist-Géo</td><td>Anglais</td><td>Philosophie</td><td>Espagnol</td></tr>
+            <tr><td>09h30</td><td>Français</td><td>Hist-Géo</td><td>Philosophie</td><td>Français</td><td>Anglais</td><td>Maths</td></tr>
+            <tr><td>11h30</td><td>Anglais</td><td>Espagnol</td><td>Français</td><td>Philo</td><td>Hist-Géo</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Maths</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Première D -->
+    <div class="edt-panel" data-panel="1ereD">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Maths</td><td>SVT</td><td>Physique</td><td>Maths</td><td>SVT</td><td>Français</td></tr>
+            <tr><td>09h30</td><td>SVT</td><td>Physique</td><td>Maths</td><td>SVT</td><td>Physique</td><td>Hist-Géo</td></tr>
+            <tr><td>11h30</td><td>Physique</td><td>Français</td><td>Anglais</td><td>Français</td><td>Maths</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Anglais</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Terminale A -->
+    <div class="edt-panel" data-panel="TleA">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Philosophie</td><td>Philosophie</td><td>Français</td><td>Philosophie</td><td>Français</td><td>Hist-Géo</td></tr>
+            <tr><td>09h30</td><td>Français</td><td>Hist-Géo</td><td>Philosophie</td><td>Anglais</td><td>Hist-Géo</td><td>Espagnol</td></tr>
+            <tr><td>11h30</td><td>Anglais</td><td>Français</td><td>Anglais</td><td>Français</td><td>Philosophie</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Hist-Géo</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Terminale C -->
+    <div class="edt-panel" data-panel="TleC">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Maths</td><td>Physique</td><td>Maths</td><td>Physique</td><td>Maths</td><td>Français</td></tr>
+            <tr><td>09h30</td><td>Physique</td><td>Maths</td><td>Physique</td><td>Maths</td><td>Physique</td><td>Anglais</td></tr>
+            <tr><td>11h30</td><td>SVT</td><td>Français</td><td>SVT</td><td>Anglais</td><td>SVT</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Anglais</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Terminale D -->
+    <div class="edt-panel" data-panel="TleD">
+      <div class="edt-table-wrap">
+        <table>
+          <thead><tr><th>Horaire</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th><th>Samedi</th></tr></thead>
+          <tbody>
+            <tr><td>07h30</td><td>Maths</td><td>SVT</td><td>Physique</td><td>Maths</td><td>SVT</td><td>Français</td></tr>
+            <tr><td>09h30</td><td>SVT</td><td>Maths</td><td>SVT</td><td>Physique</td><td>Maths</td><td>Anglais</td></tr>
+            <tr><td>11h30</td><td>Physique</td><td>Français</td><td>Maths</td><td>SVT</td><td>Physique</td><td>EPS</td></tr>
+            <tr><td>14h00</td><td>Anglais</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td colspan="2" style="color:var(--gris-l);font-style:italic">Sport (15h–18h)</td><td>—</td></tr>
+            <tr><td>20h00</td><td colspan="6" style="text-align:center;color:var(--gris-l);font-style:italic">Études surveillées (20h–22h)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PALMARÈS -->
+  <section id="palmares" class="section">
+    <div class="reveal">
+      <p class="section-label">Résultats et palmarès</p>
+      <h2 class="section-title">Les résultats au <span class="accent">Baccalauréat</span></h2>
+      <p class="section-intro">Les résultats des candidats constituent un indicateur important du parcours scolaire des élèves et du travail réalisé par l'ensemble de la communauté éducative.</p>
+    </div>
+
+    <!-- Histogramme -->
+    <div class="palmares-chart-wrap reveal" style="transition-delay:0.1s">
+      <div class="palmares-chart" id="palmaresChart">
+        <!-- Bars generated by JS -->
+      </div>
+      <div class="palmares-chart-legend">
+        <div class="chart-legend-item"><span class="cleg-dot" style="background:var(--vert)"></span>LIDD</div>
+        <div class="chart-legend-item"><span class="cleg-dot" style="background:rgba(27,122,62,0.2)"></span>Moyenne nationale</div>
+      </div>
+    </div>
+
+    <!-- Têtes d'affiche -->
+    <div class="palmares-stars reveal" style="transition-delay:0.15s">
+      <h3 class="palmares-stars-title">
+        <i class="fa-solid fa-star"></i> Meilleurs résultats
+      </h3>
+      <p class="palmares-stars-sub">Une sélection des élèves ayant obtenu les meilleurs résultats au Baccalauréat</p>
+
+      <div class="stars-grid">
+
+        <!-- 1er national 2024 -->
+        <div class="star-card star-gold">
+          <div class="star-rank">
+            <i class="fa-solid fa-trophy"></i>
+            <span>1<sup>er</sup> national</span>
+          </div>
+          <div class="star-photo-wrap">
+            <img src="../assets/images/logos/logo-lidd.png" alt="Bruce Miguel Mayandza Moukandza" />
+          </div>
+          <div class="star-info">
+            <p class="star-name">Bruce Miguel MAYANDZA MOUKANDZA</p>
+            <p class="star-detail"><i class="fa-solid fa-graduation-cap"></i> Série C — Bac 2024</p>
+            <p class="star-detail"><i class="fa-solid fa-chart-line"></i> Moyenne : <strong>16,30 / 20</strong> — Très Bien</p>
+            <p class="star-detail"><i class="fa-solid fa-medal"></i> 1<sup>er</sup> au Baccalauréat général, session de juin 2024</p>
+          </div>
+        </div>
+
+        <!-- 2e national 2024 -->
+        <div class="star-card star-silver">
+          <div class="star-rank">
+            <i class="fa-solid fa-medal"></i>
+            <span>2<sup>e</sup> nationale</span>
+          </div>
+          <div class="star-photo-wrap">
+            <img src="../assets/images/logos/logo-lidd.png" alt="Joëldie Belcharina Tebele" />
+          </div>
+          <div class="star-info">
+            <p class="star-name">Joëldie Belcharina TEBELE</p>
+            <p class="star-detail"><i class="fa-solid fa-graduation-cap"></i> Série A4 — Bac 2024</p>
+            <p class="star-detail"><i class="fa-solid fa-chart-line"></i> Moyenne : <strong>16,16 / 20</strong> — Très Bien</p>
+            <p class="star-detail"><i class="fa-solid fa-medal"></i> 2<sup>e</sup> au Baccalauréat général, session juin 2024</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="palmares-note">
+        <i class="fa-solid fa-circle-info"></i>
+        Délibération du jury présidé par le Pr Dominique Oba, le 16 juillet 2024 à Brazzaville. Taux national d'admission : 45,68 % — 40 375 admis.
+      </p>
+
+      <!-- Cards des meilleurs par série par année -->
+      <div class="meilleurs-section">
+        <h3 class="meilleurs-title"><i class="fa-solid fa-star"></i> Les meilleurs élèves par série</h3>
+        <p class="meilleurs-sub">Une sélection des deux meilleurs de chaque série à chaque session du Baccalauréat depuis la création du LIDD.</p>
+
+        <div class="meilleurs-tabs" id="meilleursTabs">
+          <button class="meilleurs-tab active" data-year="2016">2016</button>
+          <button class="meilleurs-tab" data-year="2017">2017</button>
+          <button class="meilleurs-tab" data-year="2018">2018</button>
+          <button class="meilleurs-tab" data-year="2019">2019</button>
+          <button class="meilleurs-tab" data-year="2020">2020</button>
+          <button class="meilleurs-tab" data-year="2021">2021</button>
+          <button class="meilleurs-tab" data-year="2022">2022</button>
+          <button class="meilleurs-tab" data-year="2023">2023</button>
+          <button class="meilleurs-tab" data-year="2024">2024</button>
+          <button class="meilleurs-tab" data-year="2025">2025</button>
+          <button class="meilleurs-tab" data-year="2026">2026</button>
+        </div>
+
+        <div class="meilleurs-panels" id="meilleursPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIENTATION -->
+
+
+  <section id="orientation" class="section">
+    <div class="reveal">
+      <p class="section-label">Après le Baccalauréat</p>
+      <h2 class="section-title">Orientation <span class="accent">post-bac</span></h2>
+      <p class="section-intro">Le parcours au LIDD constitue une étape vers la poursuite des études supérieures.</p>
+    </div>
+    <div class="orientation-grid">
+      <div class="orientation-card reveal" style="transition-delay:0.1s">
+        <div class="orientation-img-wrap">
+          <img src="../assets/images/piliers/excellence-academique.jpg" alt="Sciences et médecine" class="orientation-img" loading="lazy" />
+        </div>
+        <div class="orientation-body">
+          <div class="orientation-icon"><i class="fa-solid fa-microscope"></i></div>
+          <p class="orientation-name">Sciences & santé</p>
+          <p class="orientation-desc">Les bacheliers des séries C et D intègrent les facultés de médecine, de pharmacie, de biologie et les autres formations scientifiques.</p>
+          <div class="orientation-filieres">
+            <span class="filiere-tag">Médecine</span>
+            <span class="filiere-tag">Pharmacie</span>
+            <span class="filiere-tag">Biologie</span>
+            <span class="filiere-tag">Agronomie </span>
+          </div>
+        </div>
+      </div>
+      <div class="orientation-card reveal" style="transition-delay:0.2s">
+        <div class="orientation-img-wrap">
+          <img src="../assets/images/piliers/encadrement.jpg" alt="Droit et sciences humaines" class="orientation-img" loading="lazy" />
+        </div>
+        <div class="orientation-body">
+          <div class="orientation-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <p class="orientation-name">Droit & Sciences humaines</p>
+          <p class="orientation-desc">Les bacheliers de série A s'orientent vers le droit, les sciences politiques, la communication, les lettres et autres domaines des sciences humaines.</p>
+          <div class="orientation-filieres">
+            <span class="filiere-tag">Droit</span>
+            <span class="filiere-tag">Sciences politiques</span>
+            <span class="filiere-tag">Lettres</span>
+            <span class="filiere-tag">Journalisme</span>
+          </div>
+        </div>
+      </div>
+      <div class="orientation-card reveal" style="transition-delay:0.3s">
+        <div class="orientation-img-wrap">
+          <img src="../assets/images/hero/1.jpg" alt="Économie et gestion" class="orientation-img" loading="lazy" />
+        </div>
+        <div class="orientation-body">
+          <div class="orientation-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <p class="orientation-name">Économie & Gestion</p>
+          <p class="orientation-desc">Des bacheliers de toutes séries poursuivent en économie, gestion, commerce administration des entreprises et autres formations liées aux activités économiques.</p>
+          <div class="orientation-filieres">
+            <span class="filiere-tag">Économie</span>
+            <span class="filiere-tag">Gestion</span>
+            <span class="filiere-tag">Commerce</span>
+            <span class="filiere-tag">Finance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="page-cta">
+    <div class="page-cta-bg-img"></div>
+    <div class="page-cta-overlay"></div>
+    <p class="page-cta-title">Intégrer le LIDD</p>
+    <p class="page-cta-sub">Les conditions d'admission sont définies selon les textes et les procédures en vigueur.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="contact.html" class="btn-yellow-solid">FAQ<i class="fa-solid fa-arrow-right"></i></a>
+      <a href="vie-scolaire.html" class="btn-ghost-white">Vie scolaire</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-bg-img"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="footer-emblem"><img src="../assets/images/logos/logo-lidd-footer.png" alt="Logo LIDD" /></div>
+            <div class="footer-brand-name"><strong>LIDD</strong><span>Djambala · Congo</span></div>
+          </div>
+          <p class="footer-col-desc">Établissement secondaire d'excellence créé en 2013 dans le cadre de la municipalisation accélérée du département des Plateaux.</p>
+          <p class="footer-devise">Travail · Discipline · Réussite</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Navigation</p>
+          <ul>
+            <li><a href="etablissement.html"><i class="fa-solid fa-chevron-right"></i>Établissement</a></li>
+            <li><a href="academie.html"><i class="fa-solid fa-chevron-right"></i>Académie</a></li>
+            <li><a href="vie-scolaire.html"><i class="fa-solid fa-chevron-right"></i>Vie scolaire</a></li>
+            <li><a href="organisation.html"><i class="fa-solid fa-chevron-right"></i>Organisation</a></li>
+            <li><a href="actualites.html"><i class="fa-solid fa-chevron-right"></i>Actualités</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Communauté</p>
+          <ul>
+            <li><a href="../alumni/accueil.html"><i class="fa-solid fa-chevron-right"></i>Anciens élèves</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right"></i>Promotions</a></li>
+            <li><a href="../alumni/temoignages.html"><i class="fa-solid fa-chevron-right"></i>Témoignages</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contact</p>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Djambala, Département des Plateaux, République du Congo</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-user-tie"></i><span><strong>Proviseur :</strong><br>Jean Adélard Mpaka</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lycée Inter-Départemental de Djambala. Tous droits réservés.</span>
+      <div class="footer-tricolor">
+        <span style="background:var(--vert)"></span>
+        <span style="background:var(--jaune)"></span>
+        <span style="background:var(--rouge)"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="../js/academie.js"></script>
+</body>
+</html>
