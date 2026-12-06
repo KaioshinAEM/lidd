@@ -149,7 +149,7 @@ const ARTICLES = {
     media: {
       type: 'youtube',
       src: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-      thumb: __liddImg('galerie/sport1.jpg'),
+      thumb: __liddImg('sport/football-terrain.jpg'),
       caption: 'Reportage vidéo sur la participation du LIDD aux jeux ONSSU 2026.',
       youtubeId: 'dQw4w9WgXcQ'
     },
@@ -183,7 +183,7 @@ const ARTICLES = {
     chapeau: 'La treizième promotion du lycée a pris ses quartiers en janvier 2026, perpétuant la tradition de brassage national de l\'établissement.',
     media: {
       type: 'image',
-      src: __liddImg('hero/1.jpg'),
+      src: __liddImg('vie-scolaire/rassemblement.jpg'),
       caption: 'Le campus du LIDD lors de la rentrée scolaire 2025-2026.'
     },
     corps: `
@@ -215,8 +215,8 @@ const RELATED_IMGS = {
     __liddImg('actus/featured-31-decembre.jpg'),
 
   'jeux-onssu-2026':
-    __liddImg('galerie/sport1.jpg'),
+    __liddImg('sport/football-terrain.jpg'),
 
   'rentree-2025-2026':
-    __liddImg('hero/1.jpg')
+    __liddImg('vie-scolaire/rassemblement.jpg')
 };

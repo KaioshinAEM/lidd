@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription — LIDD Alumni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --vert:#1B7A3E; --vert-l:#25A055; --jaune:#F2B705; --rouge:#C0392B;
+      --blanc:#F7F5F0; --noir:#14201a; --gris:#3A3A3A; --gris-l:#84847c;
+      --border:rgba(0,0,0,0.08);
+      --font-display:'Fraunces', serif; --font:'Montserrat', sans-serif;
+      --radius:14px; --radius-sm:8px; --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; }
+    body { font-family:var(--font); background:var(--blanc); color:var(--noir); min-height:100vh; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+    button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--vert-l); outline-offset:2px; }
+
+    .auth-wrap {
+      display:grid; grid-template-columns:1fr 1fr;
+      min-height:100vh;
+    }
+
+    /* Panneau visuel gauche */
+    .auth-visual { position:relative; overflow:hidden; }
+    .auth-visual-bg { position:absolute; inset:0; background-image:url('../assets/images/galerie/soiree1.jpg'); background-size:cover; background-position:center; }
+    .auth-visual-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(14,21,16,0.9), rgba(27,122,62,0.75)); }
+    .auth-visual-content { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:48px; }
+    .auth-logo { display:flex; align-items:center; gap:12px; }
+    .auth-logo-emblem { width:42px; height:42px; border-radius:50%; overflow:hidden; border:1.5px solid rgba(255,255,255,0.3); }
+    .auth-logo-emblem img { width:100%; height:100%; object-fit:cover; }
+    .auth-logo-text strong { display:block; font-size:0.82rem; font-weight:800; color:#fff; letter-spacing:0.08em; text-transform:uppercase; }
+    .auth-logo-text span { font-size:0.58rem; color:rgba(255,255,255,0.5); letter-spacing:0.12em; text-transform:uppercase; }
+    .auth-visual-quote { font-family:var(--font-display); font-style:italic; font-size:1.6rem; font-weight:500; color:#fff; line-height:1.4; max-width:420px; }
+    .auth-visual-quote span { color:var(--jaune); }
+
+    /* Panneau formulaire droite */
+    .auth-form-panel { display:flex; align-items:center; justify-content:center; padding:40px; }
+    .auth-form-box { width:100%; max-width:420px; }
+    .auth-back-link { display:inline-flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gris-l); margin-bottom:32px; transition:color var(--transition); }
+    .auth-back-link:hover { color:var(--vert); }
+    .auth-title { font-family:var(--font-display); font-size:1.8rem; font-weight:600; color:var(--noir); margin-bottom:8px; }
+    .auth-sub { font-size:0.85rem; color:var(--gris-l); margin-bottom:32px; }
+
+    .form-group { margin-bottom:18px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .form-label { display:block; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--noir); margin-bottom:7px; }
+    .form-input {
+      width:100%; padding:12px 14px;
+      background:#fff; border:1.5px solid var(--border);
+      border-radius:var(--radius-sm); font-family:var(--font);
+      font-size:0.85rem; color:var(--noir);
+      transition:border-color var(--transition), box-shadow var(--transition);
+      outline:none;
+    }
+    .form-input:focus { border-color:var(--vert); box-shadow:0 0 0 3px rgba(27,122,62,0.1); }
+    .form-input-icon-wrap { position:relative; }
+    .form-input-icon-wrap i { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--gris-l); font-size:0.85rem; cursor:pointer; }
+
+    .form-hint { font-size:0.7rem; color:var(--gris-l); margin-top:6px; }
+
+    .form-submit {
+      width:100%; padding:14px;
+      background:var(--vert); color:#fff;
+      font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      border-radius:var(--radius-sm); cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      transition:background var(--transition), transform 0.2s;
+      box-shadow:0 4px 20px rgba(27,122,62,0.3);
+      margin-top:8px;
+    }
+    .form-submit:hover { background:var(--vert-l); transform:translateY(-2px); }
+    .form-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+    .auth-switch { text-align:center; font-size:0.82rem; color:var(--gris-l); margin-top:24px; }
+    .auth-switch a { color:var(--vert); font-weight:700; }
+    .auth-switch a:hover { text-decoration:underline; }
+
+    .form-error {
+      display:none; background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.25);
+      color:var(--rouge); font-size:0.8rem; padding:12px 14px; border-radius:var(--radius-sm);
+      margin-bottom:18px; align-items:center; gap:10px;
+    }
+    .form-error.visible { display:flex; }
+    .form-error i { flex-shrink:0; }
+
+    .form-success-box {
+      display:none; text-align:center; padding:20px 0;
+    }
+    .form-success-box.visible { display:block; }
+    .form-success-box i { font-size:3rem; color:var(--vert); margin-bottom:16px; display:block; }
+    .form-success-box h3 { font-family:var(--font-display); font-size:1.3rem; margin-bottom:10px; }
+    .form-success-box p { font-size:0.85rem; color:var(--gris-l); line-height:1.6; }
+
+    @media (max-width:900px) {
+      .auth-wrap { grid-template-columns:1fr; }
+      .auth-visual { display:none; }
+      .auth-form-panel { padding:24px; }
+    }
+    @media (max-width:480px) {
+      .form-row { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrap">
+    <!-- PANNEAU VISUEL -->
+    <div class="auth-visual">
+      <div class="auth-visual-bg"></div>
+      <div class="auth-visual-content">
+        <div class="auth-logo">
+          <div class="auth-logo-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+          <div class="auth-logo-text"><strong>LIDD Alumni</strong><span>Communauté des anciens</span></div>
+        </div>
+        <p class="auth-visual-quote">« Former l'esprit, c'est construire l'avenir — <span>et rester connecté, c'est le prolonger.</span> »</p>
+      </div>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="auth-form-panel">
+      <div class="auth-form-box">
+        <a href="accueil.html" class="auth-back-link"><i class="fa-solid fa-arrow-left"></i> Retour à l'accueil</a>
+
+        <div id="formView">
+          <h1 class="auth-title">Créer mon profil</h1>
+          <p class="auth-sub">Rejoignez la communauté des anciens élèves du LIDD.</p>
+
+          <div class="form-error" id="formError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="formErrorText"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inputPrenom">Prénom <span style="color:var(--rouge)">*</span></label>
+              <input type="text" id="inputPrenom" class="form-input" placeholder="Votre prénom" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputNom">Nom <span style="color:var(--rouge)">*</span></label>
+              <input type="text" id="inputNom" class="form-input" placeholder="Votre nom" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputEmail">Email <span style="color:var(--rouge)">*</span></label>
+            <input type="email" id="inputEmail" class="form-input" placeholder="votre@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputPassword">Mot de passe <span style="color:var(--rouge)">*</span></label>
+            <div class="form-input-icon-wrap">
+              <input type="password" id="inputPassword" class="form-input" placeholder="Au moins 8 caractères" required minlength="8" />
+              <i class="fa-solid fa-eye" id="togglePassword"></i>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="inputPromotion">Année de sortie <span style="color:var(--rouge)">*</span></label>
+              <select id="inputPromotion" class="form-input" required style="cursor:pointer">
+                <option value="">Sélectionnez...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputMatricule">Matricule <span style="color:var(--rouge)">*</span></label>
+              <input type="text" id="inputMatricule" class="form-input" placeholder="Ex: A4ABQ240001" required />
+            </div>
+          </div>
+
+          <p class="form-hint" style="margin-top:-10px;margin-bottom:18px">Votre matricule permet à l'administration de vérifier votre identité auprès du LIDD avant d'activer pleinement votre profil (annuaire, témoignages).</p>
+
+          <button type="button" class="form-submit" id="submitBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            Créer mon profil
+          </button>
+
+          <p class="auth-switch">Déjà membre ? <a href="connexion.html">Se connecter</a></p>
+        </div>
+
+        <!-- Succès -->
+        <div class="form-success-box" id="successView">
+          <i class="fa-solid fa-envelope-circle-check"></i>
+          <h3>Vérifiez votre boîte mail</h3>
+          <p>Un email de confirmation a été envoyé. Cliquez sur le lien qu'il contient pour activer votre compte, puis connectez-vous.</p>
+          <p style="margin-top:14px;font-size:0.78rem;color:var(--gris-l);line-height:1.6;"><i class="fa-solid fa-clock" style="color:var(--jaune);margin-right:6px"></i>Votre matricule sera ensuite vérifié par l'administration. En attendant, vous pouvez vous connecter et compléter votre profil, mais il ne sera visible dans l'annuaire qu'après validation.</p>
+          <a href="connexion.html" class="form-submit" style="display:inline-flex;text-decoration:none;margin-top:24px;width:auto;padding:12px 28px;">
+            Aller à la connexion
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('inputPassword');
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePassword.classList.toggle('fa-eye');
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    /* ---- Peuplement du select promotion : année en cours descendant jusqu'à 2016 ---- */
+    const currentYear = new Date().getFullYear();
+    const promoSelect = document.getElementById('inputPromotion');
+    for (let y = currentYear; y >= 2016; y--) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y === currentYear ? `${y} (promotion actuelle)` : y;
+      promoSelect.appendChild(opt);
+    }
+
+    function showError(msg) {
+      const errBox = document.getElementById('formError');
+      document.getElementById('formErrorText').textContent = msg;
+      errBox.classList.add('visible');
+    }
+    function hideError() {
+      document.getElementById('formError').classList.remove('visible');
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', async () => {
+      hideError();
+      const prenom = document.getElementById('inputPrenom').value.trim();
+      const nom = document.getElementById('inputNom').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const password = document.getElementById('inputPassword').value;
+      const promotion = document.getElementById('inputPromotion').value;
+      const matricule = document.getElementById('inputMatricule').value.trim();
+
+      if (!prenom || !nom || !email || !password || !promotion || !matricule) {
+        showError('Merci de remplir tous les champs obligatoires.');
+        return;
+      }
+      if (password.length < 8) {
+        showError('Le mot de passe doit contenir au moins 8 caractères.');
+        return;
+      }
+      // Validation : l'année de sortie ne peut pas être dans le futur
+      if (parseInt(promotion) > currentYear) {
+        showError("L'inscription est réservée aux anciens élèves. Si vous êtes actuellement élève au LIDD, vous pourrez vous inscrire une fois votre promotion sortie.");
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Création en cours...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: { prenom: prenom, nom: nom, promotion: promotion, matricule: matricule },
+            emailRedirectTo: window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'connexion.html'
+          }
+        });
+
+        if (error) throw error;
+
+        document.getElementById('formView').style.display = 'none';
+        document.getElementById('successView').classList.add('visible');
+
+      } catch (err) {
+        console.error(err);
+        let msg = 'Une erreur est survenue. Veuillez réessayer.';
+        if (err.message && err.message.includes('already registered')) {
+          msg = 'Cet email est déjà associé à un compte. Essayez de vous connecter.';
+        } else if (err.message) {
+          msg = err.message;
+        }
+        showError(msg);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Créer mon profil';
+      }
+    });
+
+    /* Soumission via Entrée */
+    document.querySelectorAll('.form-input').forEach(input => {
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') document.getElementById('submitBtn').click();
+      });
+    });
+  </script>
+</body>
+</html>

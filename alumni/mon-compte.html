@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon compte — LIDD Alumni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --vert:#1B7A3E; --vert-l:#25A055; --jaune:#F2B705; --rouge:#C0392B;
+      --blanc:#F7F5F0; --creme:#F1EDE2; --noir:#14201a; --gris:#3A3A3A; --gris-l:#84847c;
+      --border:rgba(0,0,0,0.08);
+      --font-display:'Fraunces', serif; --font:'Montserrat', sans-serif;
+      --radius:14px; --radius-sm:8px; --nav-h:72px; --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; scroll-behavior:smooth; }
+    body { font-family:var(--font); background:var(--blanc); color:var(--noir); min-height:100vh; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+    button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--vert-l); outline-offset:2px; }
+
+    /* ====== NAVBAR ====== */
+    #navbar { position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:900; display:flex; align-items:center; padding:0 5%; background:linear-gradient(135deg,rgba(255,255,255,0.14),rgba(255,255,255,0.04)),rgba(10,15,12,0.32); backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); border-bottom:1px solid rgba(255,255,255,0.16); box-shadow:0 8px 32px rgba(0,0,0,0.12); }
+    .nav-brand { display:flex; align-items:center; gap:11px; flex-shrink:0; }
+    .nav-emblem { width:42px; height:42px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1.5px solid rgba(255,255,255,0.3); background:#fff; }
+    .nav-emblem img { width:100%; height:100%; object-fit:cover; }
+    .nav-name strong { display:block; font-size:0.82rem; font-weight:800; color:#fff; letter-spacing:0.08em; text-transform:uppercase; }
+    .nav-name span { font-size:0.58rem; color:rgba(255,255,255,0.5); letter-spacing:0.12em; text-transform:uppercase; }
+    .nav-links { display:flex; align-items:center; gap:2px; margin-left:auto; margin-right:16px; }
+    .nav-links a { font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.7); padding:6px 14px; border-radius:6px; transition:color var(--transition); }
+    .nav-links a:hover { color:#fff; }
+
+    /* Burger — visible mobile only */
+    #burger {
+      display:none; margin-left:14px; width:38px; height:38px; border-radius:50%;
+      border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.06);
+      align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+      transition:border-color var(--transition), background var(--transition);
+    }
+    #burger:hover { background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.45); }
+    .burger-lines { display:flex; flex-direction:column; align-items:flex-end; gap:6px; width:16px; }
+    #burger span { display:block; height:1.5px; background:#fff; border-radius:2px; transition:width 0.3s,transform 0.3s,background 0.3s; }
+    #burger span:nth-child(1) { width:9px; }
+    #burger span:nth-child(2) { width:16px; }
+    #burger.open span:nth-child(1) { width:16px; transform:translateY(3.75px) rotate(45deg); background:var(--rouge); }
+    #burger.open span:nth-child(2) { width:16px; transform:translateY(-3.75px) rotate(-45deg); background:var(--rouge); }
+
+    /* Overlay + tiroir mobile */
+    #nav-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.42); z-index:898; opacity:0; transition:opacity 0.35s; }
+    #nav-overlay.open { display:block; opacity:1; }
+    #mobile-nav {
+      position:fixed; top:0; right:0; width:80%; max-width:360px; height:100vh; background:#fff; z-index:899;
+      padding:26px; display:flex; flex-direction:column; gap:4px;
+      box-shadow:-12px 0 40px rgba(0,0,0,0.18); transform:translateX(100%);
+      transition:transform 0.4s cubic-bezier(0.4,0,0.2,1); overflow-y:auto;
+    }
+    #mobile-nav.open { transform:translateX(0); }
+    .mobile-nav-header { display:flex; align-items:center; gap:10px; padding-bottom:18px; margin-bottom:10px; border-bottom:1px solid rgba(0,0,0,0.08); }
+    .mobile-nav-header img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+    .mobile-nav-header strong { font-size:0.8rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--noir); }
+    .mobile-nav-close { margin-left:auto; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,0.04); cursor:pointer; color:var(--gris); }
+    #mobile-nav a { display:flex; align-items:center; gap:12px; font-size:0.82rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--gris); padding:14px 4px; border-bottom:1px solid rgba(0,0,0,0.06); transition:color var(--transition); }
+    #mobile-nav a i { width:18px; color:var(--vert); font-size:0.85rem; }
+    #mobile-nav a:hover, #mobile-nav a.active { color:var(--vert); }
+
+    /* ====== PAGE HEADER ====== */
+    #page-header { padding:calc(var(--nav-h) + 48px) 8% 40px; background:var(--creme); }
+    .ph-title { font-family:var(--font-display); font-size:clamp(1.8rem,3vw,2.4rem); font-weight:600; color:var(--noir); }
+    .ph-sub { font-size:0.88rem; color:var(--gris-l); margin-top:8px; }
+
+    /* ====== LAYOUT ====== */
+    #compte-wrap { padding:48px 8% 96px; display:grid; grid-template-columns:280px 1fr; gap:48px; align-items:start; max-width:1200px; margin:0 auto; }
+
+    /* Sidebar */
+    .compte-sidebar { position:sticky; top:calc(var(--nav-h) + 24px); }
+    .sidebar-avatar-wrap { text-align:center; background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:28px 20px; margin-bottom:16px; }
+    .sidebar-avatar-img { width:100px; height:100px; border-radius:50%; object-fit:cover; margin:0 auto 16px; border:3px solid var(--blanc); box-shadow:0 4px 16px rgba(0,0,0,0.1); display:block; }
+    .sidebar-avatar-ph { width:100px; height:100px; border-radius:50%; background:rgba(27,122,62,0.08); display:flex; align-items:center; justify-content:center; color:var(--vert); font-weight:700; font-size:1.6rem; margin:0 auto 16px; }
+    .avatar-upload-btn { display:inline-flex; align-items:center; gap:6px; font-size:0.68rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--vert); border:1.5px solid var(--vert); padding:8px 16px; border-radius:100px; cursor:pointer; transition:all var(--transition); }
+    .avatar-upload-btn:hover { background:var(--vert); color:#fff; }
+    .sidebar-name { font-family:var(--font-display); font-size:1.1rem; font-weight:600; margin-top:14px; }
+    .sidebar-promo { font-size:0.72rem; color:var(--vert); font-weight:700; margin-top:2px; }
+
+    .sidebar-nav { background:#fff; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .sidebar-nav-item { display:flex; align-items:center; gap:12px; padding:14px 20px; font-size:0.82rem; font-weight:600; color:var(--gris); border-bottom:1px solid var(--border); cursor:pointer; transition:background var(--transition), color var(--transition); }
+    .sidebar-nav-item:last-child { border-bottom:none; }
+    .sidebar-nav-item i { color:var(--gris-l); width:16px; text-align:center; transition:color var(--transition); }
+    .sidebar-nav-item:hover { background:rgba(27,122,62,0.04); }
+    .sidebar-nav-item.active { color:var(--vert); background:rgba(27,122,62,0.06); }
+    .sidebar-nav-item.active i { color:var(--vert); }
+    .sidebar-nav-item.danger { color:var(--rouge); }
+    .sidebar-nav-item.danger i { color:var(--rouge); }
+
+    /* Content panels */
+    .compte-panel { display:none; }
+    .compte-panel.active { display:block; }
+    .panel-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:32px; box-shadow:0 4px 20px rgba(0,0,0,0.05); margin-bottom:24px; }
+    .panel-title { font-family:var(--font-display); font-size:1.3rem; font-weight:600; color:var(--noir); margin-bottom:6px; }
+    .panel-sub { font-size:0.82rem; color:var(--gris-l); margin-bottom:28px; }
+
+    .form-group { margin-bottom:20px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-label { display:block; font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--noir); margin-bottom:8px; }
+    .form-input, .form-select, .form-textarea {
+      width:100%; padding:12px 14px; background:#fff; border:1.5px solid var(--border);
+      border-radius:var(--radius-sm); font-family:var(--font); font-size:0.85rem; color:var(--noir);
+      transition:border-color var(--transition), box-shadow var(--transition); outline:none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--vert); box-shadow:0 0 0 3px rgba(27,122,62,0.1); }
+    .form-textarea { resize:vertical; min-height:110px; line-height:1.6; }
+    .form-select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2384847c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; cursor:pointer; }
+
+    /* Toggle visibilité */
+    .visibility-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
+    .visibility-row:last-child { border-bottom:none; }
+    .vr-label { font-size:0.82rem; font-weight:600; color:var(--noir); }
+    .vr-desc { font-size:0.72rem; color:var(--gris-l); margin-top:2px; }
+    .toggle-switch { position:relative; width:44px; height:24px; flex-shrink:0; }
+    .toggle-switch input { opacity:0; width:0; height:0; }
+    .toggle-slider { position:absolute; cursor:pointer; inset:0; background:var(--border); border-radius:100px; transition:background var(--transition); }
+    .toggle-slider::before { content:''; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:transform var(--transition); box-shadow:0 2px 4px rgba(0,0,0,0.2); }
+    input:checked + .toggle-slider { background:var(--vert); }
+    input:checked + .toggle-slider::before { transform:translateX(20px); }
+
+    .btn-save { display:inline-flex; align-items:center; gap:10px; padding:13px 28px; background:var(--vert); color:#fff; font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border-radius:var(--radius-sm); transition:background var(--transition), transform 0.2s; box-shadow:0 4px 20px rgba(27,122,62,0.3); }
+    .btn-save:hover { background:var(--vert-l); transform:translateY(-2px); }
+    .btn-save:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+    .save-toast { display:none; align-items:center; gap:10px; background:rgba(27,122,62,0.08); border:1px solid rgba(27,122,62,0.25); color:var(--vert); font-size:0.8rem; padding:12px 16px; border-radius:var(--radius-sm); margin-bottom:20px; }
+    .save-toast.visible { display:flex; }
+
+    /* Témoignages du compte */
+    .mes-temoignages-list { display:flex; flex-direction:column; gap:12px; }
+    .mt-item { border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; }
+    .mt-title { font-size:0.85rem; font-weight:700; color:var(--noir); margin-bottom:4px; }
+    .mt-status { display:inline-flex; align-items:center; gap:5px; font-size:0.62rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:3px 10px; border-radius:100px; margin-bottom:8px; }
+    .mt-status.approuve { background:rgba(27,122,62,0.1); color:var(--vert); }
+    .mt-status.attente { background:rgba(242,183,5,0.12); color:#8a6800; }
+    .mt-content { font-size:0.8rem; color:var(--gris); line-height:1.6; }
+    .mt-delete { font-size:0.68rem; color:var(--rouge); font-weight:700; margin-top:10px; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
+
+    .empty-state { text-align:center; padding:40px 20px; color:var(--gris-l); }
+    .empty-state i { font-size:2rem; opacity:0.3; display:block; margin-bottom:12px; }
+
+    /* Danger zone */
+    .danger-zone { border-color:rgba(192,57,43,0.2); }
+    .danger-zone .panel-title { color:var(--rouge); }
+
+    @media (max-width:1024px) {
+      #compte-wrap { grid-template-columns:1fr; }
+      .compte-sidebar { position:static; }
+    }
+    @media (max-width:768px) {
+      .nav-links { display:none; }
+      #burger { display:flex; }
+      #page-header { padding:calc(var(--nav-h) + 24px) 5% 32px; }
+      #compte-wrap { padding:32px 5% 64px; }
+      .form-row { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-brand" href="accueil.html">
+      <div class="nav-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+      <div class="nav-name"><strong>LIDD Alumni</strong><span>Communauté des anciens</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="accueil.html">Accueil</a>
+      <a href="annuaire.html">Annuaire</a>
+      <a href="temoignages.html">Témoignages</a>
+      <a href="evenements.html">Événements</a>
+    </div>
+    <button id="burger" aria-label="Menu">
+      <div class="burger-lines"><span></span><span></span></div>
+    </button>
+  </nav>
+
+  <div id="nav-overlay"></div>
+  <div id="mobile-nav">
+    <div class="mobile-nav-header">
+      <img src="../assets/images/logos/logo-lidd-mobile.png" alt="Logo LIDD" />
+      <strong>LIDD Alumni</strong>
+      <div class="mobile-nav-close" id="mobileNavClose"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+    <a href="accueil.html"><i class="fa-solid fa-house"></i>Accueil</a>
+    <a href="annuaire.html"><i class="fa-solid fa-address-book"></i>Annuaire</a>
+    <a href="temoignages.html"><i class="fa-solid fa-quote-left"></i>Témoignages</a>
+    <a href="evenements.html"><i class="fa-solid fa-calendar-star"></i>Événements</a>
+    <a href="mon-compte.html" class="active"><i class="fa-solid fa-user-gear"></i>Mon compte</a>
+    <a href="admin.html" data-auth="admin-only" style="display:none"><i class="fa-solid fa-shield-halved"></i>Administration</a>
+  </div>
+
+  <!-- HEADER -->
+  <section id="page-header">
+    <h1 class="ph-title">Mon compte</h1>
+    <p class="ph-sub">Gérez votre profil, vos témoignages et vos préférences de confidentialité.</p>
+  </section>
+
+  <!-- LAYOUT -->
+  <div id="compte-wrap">
+
+    <!-- SIDEBAR -->
+    <div class="compte-sidebar">
+      <div class="sidebar-avatar-wrap">
+        <img id="sidebarAvatarImg" class="sidebar-avatar-img" style="display:none" alt="" />
+        <div id="sidebarAvatarPh" class="sidebar-avatar-ph">?</div>
+        <label class="avatar-upload-btn">
+          <i class="fa-solid fa-camera"></i> Changer la photo
+          <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+        </label>
+        <p class="sidebar-name" id="sidebarName">—</p>
+        <p class="sidebar-promo" id="sidebarPromo">—</p>
+      </div>
+
+      <div class="sidebar-nav">
+        <div class="sidebar-nav-item active" data-panel="infos"><i class="fa-solid fa-id-card"></i> Mes informations</div>
+        <div class="sidebar-nav-item" data-panel="confidentialite"><i class="fa-solid fa-lock"></i> Confidentialité</div>
+        <div class="sidebar-nav-item" data-panel="temoignages"><i class="fa-solid fa-quote-left"></i> Mes témoignages</div>
+        <div class="sidebar-nav-item" data-panel="compte"><i class="fa-solid fa-gear"></i> Paramètres du compte</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div>
+      <div class="save-toast" id="saveToast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Modifications enregistrées avec succès.</span>
+      </div>
+
+      <!-- PANEL: MES INFORMATIONS -->
+      <div class="compte-panel active" data-panel="infos">
+        <div class="panel-card">
+          <p class="panel-title">Mes informations</p>
+          <p class="panel-sub">Ces informations apparaissent sur votre profil public, selon vos réglages de confidentialité.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prénom</label>
+              <input type="text" id="fPrenom" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" id="fNom" class="form-input" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Promotion (année de sortie)</label>
+              <select id="fPromotion" class="form-select">
+                <option value="">Non renseignée</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Série suivie</label>
+              <select id="fSerie" class="form-select">
+                <option value="">Non renseignée</option>
+                <option value="A">Série A</option>
+                <option value="C">Série C</option>
+                <option value="D">Série D</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ville actuelle</label>
+              <input type="text" id="fVille" class="form-input" placeholder="Ex: Brazzaville" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Profession</label>
+              <input type="text" id="fProfession" class="form-input" placeholder="Ex: Ingénieur informatique" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea id="fBio" class="form-textarea" placeholder="Quelques mots sur votre parcours depuis le LIDD..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email de contact public</label>
+              <input type="email" id="fContactEmail" class="form-input" placeholder="Optionnel, si différent" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WhatsApp</label>
+              <input type="tel" id="fWhatsapp" class="form-input" placeholder="+242 XX XXX XXXX" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">LinkedIn</label>
+            <input type="url" id="fLinkedin" class="form-input" placeholder="https://linkedin.com/in/..." />
+          </div>
+
+          <button class="btn-save" id="saveInfosBtn"><i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications</button>
+        </div>
+      </div>
+
+      <!-- PANEL: CONFIDENTIALITÉ -->
+      <div class="compte-panel" data-panel="confidentialite">
+        <div class="panel-card">
+          <p class="panel-title">Confidentialité</p>
+          <p class="panel-sub">Choisissez ce qui est visible par les autres membres de l'annuaire. Votre nom, photo et promotion restent toujours visibles.</p>
+
+          <div class="visibility-row">
+            <div><p class="vr-label">Ville actuelle</p><p class="vr-desc">Afficher votre ville sur votre profil public</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleVille" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div><p class="vr-label">Profession</p><p class="vr-desc">Afficher votre profession sur votre profil public</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleProfession" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div><p class="vr-label">Bio</p><p class="vr-desc">Afficher votre biographie sur votre profil public</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleBio" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div><p class="vr-label">Email de contact</p><p class="vr-desc">Rendre votre email de contact visible aux autres membres</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleContactEmail" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div><p class="vr-label">WhatsApp</p><p class="vr-desc">Rendre votre numéro WhatsApp visible aux autres membres</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleWhatsapp" checked /><span class="toggle-slider"></span></label>
+          </div>
+          <div class="visibility-row">
+            <div><p class="vr-label">LinkedIn</p><p class="vr-desc">Rendre votre lien LinkedIn visible aux autres membres</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="toggleLinkedin" checked /><span class="toggle-slider"></span></label>
+          </div>
+
+          <button class="btn-save" id="saveVisibilityBtn" style="margin-top:24px"><i class="fa-solid fa-floppy-disk"></i> Enregistrer les préférences</button>
+        </div>
+      </div>
+
+      <!-- PANEL: MES TÉMOIGNAGES -->
+      <div class="compte-panel" data-panel="temoignages">
+        <div class="panel-card">
+          <p class="panel-title">Mes témoignages</p>
+          <p class="panel-sub">Vos publications sur la page témoignages. Un témoignage est modéré avant d'apparaître publiquement.</p>
+          <div class="mes-temoignages-list" id="mesTemoignagesList">
+            <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i> Chargement...</div>
+          </div>
+          <a href="temoignages.html" class="btn-save" style="margin-top:20px;text-decoration:none;display:inline-flex">
+            <i class="fa-solid fa-plus"></i> Publier un nouveau témoignage
+          </a>
+        </div>
+      </div>
+
+      <!-- PANEL: PARAMÈTRES DU COMPTE -->
+      <div class="compte-panel" data-panel="compte">
+        <div class="panel-card">
+          <p class="panel-title">Adresse email</p>
+          <p class="panel-sub" id="currentEmailDisplay">—</p>
+        </div>
+
+        <div class="panel-card">
+          <p class="panel-title">Changer de mot de passe</p>
+          <div class="form-group">
+            <label class="form-label">Nouveau mot de passe</label>
+            <input type="password" id="fNewPassword" class="form-input" placeholder="Au moins 8 caractères" minlength="8" />
+          </div>
+          <button class="btn-save" id="changePasswordBtn"><i class="fa-solid fa-key"></i> Mettre à jour le mot de passe</button>
+        </div>
+
+        <div class="panel-card danger-zone">
+          <p class="panel-title">Zone sensible</p>
+          <p class="panel-sub" style="margin-bottom:20px">Déconnexion ou suppression définitive de votre compte.</p>
+
+          <button class="btn-save" id="logoutBtn" style="background:var(--gris);box-shadow:0 4px 20px rgba(58,58,58,0.2);margin-bottom:14px"><i class="fa-solid fa-arrow-right-from-bracket"></i> Se déconnecter</button>
+
+          <p style="font-size:0.78rem;color:var(--gris-l);margin-bottom:14px">La suppression de votre compte retirera définitivement votre profil de l'annuaire et supprimera vos témoignages.</p>
+          <button class="btn-save" id="deleteAccountBtn" style="background:var(--rouge);box-shadow:0 4px 20px rgba(192,57,43,0.3)"><i class="fa-solid fa-trash"></i> Supprimer mon compte</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    let currentUser = null;
+    let currentProfile = null;
+
+    /* ---- BURGER MENU ---- */
+    const burger = document.getElementById('burger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const navOverlay = document.getElementById('nav-overlay');
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    function openMenu() { burger.classList.add('open'); mobileNav.classList.add('open'); navOverlay.classList.add('open'); document.body.style.overflow='hidden'; document.documentElement.style.overflow='hidden'; }
+    function closeMenu() { burger.classList.remove('open'); mobileNav.classList.remove('open'); navOverlay.classList.remove('open'); document.body.style.overflow=''; document.documentElement.style.overflow=''; }
+    burger.addEventListener('click', () => { mobileNav.classList.contains('open') ? closeMenu() : openMenu(); });
+    navOverlay.addEventListener('click', closeMenu);
+    mobileNavClose.addEventListener('click', closeMenu);
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    /* ---- INIT : PROTECTION DE LA PAGE ---- */
+    (async function init() {
+      currentUser = await requireAuth();
+      if (!currentUser) return; // requireAuth redirige déjà si non connecté
+
+      await updateAuthNav();
+
+      document.getElementById('currentEmailDisplay').textContent = currentUser.email;
+
+      // Générer les options de promotion (2014 à année courante)
+      const currentYear = new Date().getFullYear();
+      const promoSelect = document.getElementById('fPromotion');
+      for (let y = currentYear; y >= 2014; y--) {
+        const opt = document.createElement('option');
+        opt.value = y;
+        opt.textContent = y;
+        promoSelect.appendChild(opt);
+      }
+
+      await loadProfile();
+      await loadMesTemoignages();
+    })();
+
+    /* ---- CHARGEMENT DU PROFIL ---- */
+    async function loadProfile() {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', currentUser.id)
+        .single();
+
+      if (error) { console.error(error); return; }
+      currentProfile = data;
+
+      document.getElementById('fPrenom').value = data.prenom || '';
+      document.getElementById('fNom').value = data.nom || '';
+      document.getElementById('fPromotion').value = data.promotion || '';
+      document.getElementById('fSerie').value = data.serie || '';
+      document.getElementById('fVille').value = data.ville_actuelle || '';
+      document.getElementById('fProfession').value = data.profession || '';
+      document.getElementById('fBio').value = data.bio || '';
+      document.getElementById('fContactEmail').value = data.contact_email_public || '';
+      document.getElementById('fWhatsapp').value = data.contact_whatsapp || '';
+      document.getElementById('fLinkedin').value = data.linkedin_url || '';
+
+      document.getElementById('toggleVille').checked = data.show_ville ?? true;
+      document.getElementById('toggleProfession').checked = data.show_profession ?? true;
+      document.getElementById('toggleBio').checked = data.show_bio ?? true;
+      document.getElementById('toggleContactEmail').checked = data.show_contact_email ?? true;
+      document.getElementById('toggleWhatsapp').checked = data.show_whatsapp ?? true;
+      document.getElementById('toggleLinkedin').checked = data.show_linkedin ?? true;
+
+      updateSidebar(data);
+    }
+
+    function updateSidebar(data) {
+      document.getElementById('sidebarName').textContent = `${data.prenom || ''} ${data.nom || ''}`.trim() || 'Profil sans nom';
+      document.getElementById('sidebarPromo').textContent = formatPromotion(data.promotion);
+
+      const img = document.getElementById('sidebarAvatarImg');
+      const ph = document.getElementById('sidebarAvatarPh');
+      if (data.photo_url) {
+        img.src = data.photo_url;
+        img.style.display = 'block';
+        ph.style.display = 'none';
+      } else {
+        img.style.display = 'none';
+        ph.style.display = 'flex';
+        ph.textContent = getInitials(data.prenom, data.nom);
+      }
+    }
+
+    /* ---- SAUVEGARDE DES INFOS ---- */
+    function showToast() {
+      const toast = document.getElementById('saveToast');
+      toast.classList.add('visible');
+      setTimeout(() => toast.classList.remove('visible'), 3500);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('saveInfosBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveInfosBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
+
+      const updates = {
+        prenom: document.getElementById('fPrenom').value.trim(),
+        nom: document.getElementById('fNom').value.trim(),
+        promotion: document.getElementById('fPromotion').value ? parseInt(document.getElementById('fPromotion').value) : null,
+        serie: document.getElementById('fSerie').value || null,
+        ville_actuelle: document.getElementById('fVille').value.trim() || null,
+        profession: document.getElementById('fProfession').value.trim() || null,
+        bio: document.getElementById('fBio').value.trim() || null,
+        contact_email_public: document.getElementById('fContactEmail').value.trim() || null,
+        contact_whatsapp: document.getElementById('fWhatsapp').value.trim() || null,
+        linkedin_url: document.getElementById('fLinkedin').value.trim() || null,
+      };
+
+      const { error } = await supabaseClient.from('profiles').update(updates).eq('id', currentUser.id);
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications';
+
+      if (error) { console.error(error); alert('Erreur lors de la sauvegarde. Réessayez.'); return; }
+
+      showToast();
+      await loadProfile();
+    });
+
+    /* ---- SAUVEGARDE VISIBILITÉ ---- */
+    document.getElementById('saveVisibilityBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveVisibilityBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
+
+      const updates = {
+        show_ville: document.getElementById('toggleVille').checked,
+        show_profession: document.getElementById('toggleProfession').checked,
+        show_bio: document.getElementById('toggleBio').checked,
+        show_contact_email: document.getElementById('toggleContactEmail').checked,
+        show_whatsapp: document.getElementById('toggleWhatsapp').checked,
+        show_linkedin: document.getElementById('toggleLinkedin').checked,
+      };
+
+      const { error } = await supabaseClient.from('profiles').update(updates).eq('id', currentUser.id);
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer les préférences';
+
+      if (error) { console.error(error); alert('Erreur lors de la sauvegarde. Réessayez.'); return; }
+      showToast();
+    });
+
+    /* ---- UPLOAD PHOTO DE PROFIL ---- */
+    document.getElementById('avatarInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const ext = file.name.split('.').pop();
+      const filePath = `${currentUser.id}/avatar.${ext}`;
+
+      try {
+        const { error: uploadError } = await supabaseClient.storage
+          .from('avatars')
+          .upload(filePath, file, { upsert: true });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabaseClient.storage.from('avatars').getPublicUrl(filePath);
+        const photoUrl = urlData.publicUrl + '?t=' + Date.now(); // cache-bust
+
+        const { error: updateError } = await supabaseClient
+          .from('profiles').update({ photo_url: photoUrl }).eq('id', currentUser.id);
+
+        if (updateError) throw updateError;
+
+        await loadProfile();
+        showToast();
+      } catch (err) {
+        console.error(err);
+        alert('Erreur lors du téléversement de la photo. Réessayez.');
+      }
+    });
+
+    /* ---- MES TÉMOIGNAGES ---- */
+    async function loadMesTemoignages() {
+      const list = document.getElementById('mesTemoignagesList');
+      const { data, error } = await supabaseClient
+        .from('temoignages')
+        .select('*')
+        .eq('profile_id', currentUser.id)
+        .order('created_at', { ascending: false });
+
+      if (error) { console.error(error); list.innerHTML = '<div class="empty-state">Erreur de chargement.</div>'; return; }
+
+      if (!data || data.length === 0) {
+        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-quote-left"></i>Vous n'avez pas encore publié de témoignage.</div>`;
+        return;
+      }
+
+      list.innerHTML = data.map(t => `
+        <div class="mt-item">
+          <span class="mt-status ${t.approuve ? 'approuve' : 'attente'}">
+            <i class="fa-solid ${t.approuve ? 'fa-check' : 'fa-clock'}"></i>
+            ${t.approuve ? 'Publié' : 'En attente de modération'}
+          </span>
+          <p class="mt-title">${escapeHtml(t.titre)}</p>
+          <p class="mt-content">${escapeHtml(t.contenu)}</p>
+          <span class="mt-delete" onclick="deleteTemoignage('${t.id}')"><i class="fa-solid fa-trash"></i> Supprimer</span>
+        </div>
+      `).join('');
+    }
+
+    async function deleteTemoignage(id) {
+      if (!confirm('Supprimer ce témoignage définitivement ?')) return;
+      const { error } = await supabaseClient.from('temoignages').delete().eq('id', id);
+      if (error) { alert('Erreur lors de la suppression.'); return; }
+      await loadMesTemoignages();
+    }
+
+    /* ---- CHANGEMENT DE MOT DE PASSE ---- */
+    document.getElementById('changePasswordBtn').addEventListener('click', async () => {
+      const newPassword = document.getElementById('fNewPassword').value;
+      if (!newPassword || newPassword.length < 8) {
+        alert('Le mot de passe doit contenir au moins 8 caractères.');
+        return;
+      }
+      const btn = document.getElementById('changePasswordBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mise à jour...';
+
+      const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-key"></i> Mettre à jour le mot de passe';
+
+      if (error) { alert('Erreur : ' + error.message); return; }
+      document.getElementById('fNewPassword').value = '';
+      showToast();
+    });
+
+    /* ---- SUPPRESSION DE COMPTE ---- */
+    document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+      if (!confirm('Cette action est irréversible. Voulez-vous vraiment supprimer votre compte et votre profil ?')) return;
+      if (!confirm('Dernière confirmation : votre profil et vos témoignages seront supprimés définitivement.')) return;
+
+      // Suppression du compte d'authentification via la fonction SQL delete_my_account()
+      // (voir supabase/03-corrections-et-extensions.sql) ; la cascade supprime profil + témoignages.
+      const { error } = await supabaseClient.rpc('delete_my_account');
+      if (error) { alert('Erreur lors de la suppression : ' + error.message); return; }
+
+      alert('Votre compte a été supprimé. Vous allez être déconnecté.');
+      await signOut();
+    });
+
+    /* ---- NAVIGATION SIDEBAR ---- */
+    document.querySelectorAll('.sidebar-nav-item[data-panel]').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-nav-item').forEach(i => i.classList.remove('active'));
+        document.querySelectorAll('.compte-panel').forEach(p => p.classList.remove('active'));
+        item.classList.add('active');
+        document.querySelector(`.compte-panel[data-panel="${item.dataset.panel}"]`).classList.add('active');
+      });
+    });
+
+    /* ---- DÉCONNEXION ---- */
+    document.getElementById('logoutBtn').addEventListener('click', signOut);
+  </script>
+</body>
+</html>

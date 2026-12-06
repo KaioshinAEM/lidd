@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — LIDD Alumni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --vert:#1B7A3E; --vert-l:#25A055; --jaune:#F2B705; --rouge:#C0392B;
+      --blanc:#F7F5F0; --noir:#14201a; --gris:#3A3A3A; --gris-l:#84847c;
+      --border:rgba(0,0,0,0.08);
+      --font-display:'Fraunces', serif; --font:'Montserrat', sans-serif;
+      --radius:14px; --radius-sm:8px; --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; }
+    body { font-family:var(--font); background:var(--blanc); color:var(--noir); min-height:100vh; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+    button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--vert-l); outline-offset:2px; }
+
+    .auth-wrap { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
+
+    .auth-visual { position:relative; overflow:hidden; }
+    .auth-visual-bg { position:absolute; inset:0; background-image:url('../assets/images/piliers/excellence-academique.jpg'); background-size:cover; background-position:center; }
+    .auth-visual-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(14,21,16,0.9), rgba(27,122,62,0.75)); }
+    .auth-visual-content { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:48px; }
+    .auth-logo { display:flex; align-items:center; gap:12px; }
+    .auth-logo-emblem { width:42px; height:42px; border-radius:50%; overflow:hidden; border:1.5px solid rgba(255,255,255,0.3); }
+    .auth-logo-emblem img { width:100%; height:100%; object-fit:cover; }
+    .auth-logo-text strong { display:block; font-size:0.82rem; font-weight:800; color:#fff; letter-spacing:0.08em; text-transform:uppercase; }
+    .auth-logo-text span { font-size:0.58rem; color:rgba(255,255,255,0.5); letter-spacing:0.12em; text-transform:uppercase; }
+    .auth-visual-quote { font-family:var(--font-display); font-style:italic; font-size:1.6rem; font-weight:500; color:#fff; line-height:1.4; max-width:420px; }
+    .auth-visual-quote span { color:var(--jaune); }
+
+    .auth-form-panel { display:flex; align-items:center; justify-content:center; padding:40px; }
+    .auth-form-box { width:100%; max-width:420px; }
+    .auth-back-link { display:inline-flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--gris-l); margin-bottom:32px; transition:color var(--transition); }
+    .auth-back-link:hover { color:var(--vert); }
+    .auth-title { font-family:var(--font-display); font-size:1.8rem; font-weight:600; color:var(--noir); margin-bottom:8px; }
+    .auth-sub { font-size:0.85rem; color:var(--gris-l); margin-bottom:32px; }
+
+    .form-group { margin-bottom:18px; }
+    .form-label { display:block; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--noir); margin-bottom:7px; }
+    .form-input { width:100%; padding:12px 14px; background:#fff; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font); font-size:0.85rem; color:var(--noir); transition:border-color var(--transition), box-shadow var(--transition); outline:none; }
+    .form-input:focus { border-color:var(--vert); box-shadow:0 0 0 3px rgba(27,122,62,0.1); }
+    .form-input-icon-wrap { position:relative; }
+    .form-input-icon-wrap i { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--gris-l); font-size:0.85rem; cursor:pointer; }
+
+    .form-row-between { display:flex; justify-content:flex-end; margin-top:-8px; margin-bottom:20px; }
+    .form-link-sm { font-size:0.75rem; color:var(--vert); font-weight:600; }
+    .form-link-sm:hover { text-decoration:underline; }
+
+    .form-submit { width:100%; padding:14px; background:var(--vert); color:#fff; font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border-radius:var(--radius-sm); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:background var(--transition), transform 0.2s; box-shadow:0 4px 20px rgba(27,122,62,0.3); }
+    .form-submit:hover { background:var(--vert-l); transform:translateY(-2px); }
+    .form-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+    .auth-switch { text-align:center; font-size:0.82rem; color:var(--gris-l); margin-top:24px; }
+    .auth-switch a { color:var(--vert); font-weight:700; }
+    .auth-switch a:hover { text-decoration:underline; }
+
+    .form-error { display:none; background:rgba(192,57,43,0.08); border:1px solid rgba(192,57,43,0.25); color:var(--rouge); font-size:0.8rem; padding:12px 14px; border-radius:var(--radius-sm); margin-bottom:18px; align-items:center; gap:10px; }
+    .form-error.visible { display:flex; }
+    .form-success-inline { display:none; background:rgba(27,122,62,0.08); border:1px solid rgba(27,122,62,0.25); color:var(--vert); font-size:0.8rem; padding:12px 14px; border-radius:var(--radius-sm); margin-bottom:18px; align-items:center; gap:10px; }
+    .form-success-inline.visible { display:flex; }
+
+    /* Vue mot de passe oublié */
+    #forgotView { display:none; }
+    #forgotView.visible { display:block; }
+    #loginView.hidden { display:none; }
+
+    @media (max-width:900px) {
+      .auth-wrap { grid-template-columns:1fr; }
+      .auth-visual { display:none; }
+      .auth-form-panel { padding:24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <div class="auth-visual-bg"></div>
+      <div class="auth-visual-content">
+        <div class="auth-logo">
+          <div class="auth-logo-emblem"><img src="../assets/images/logos/logo-lidd.png" alt="Logo LIDD" /></div>
+          <div class="auth-logo-text"><strong>LIDD Alumni</strong><span>Communauté des anciens</span></div>
+        </div>
+        <p class="auth-visual-quote">« Chaque promotion qui franchit nos portes <span>contribue à l'avenir de la nation.</span> »</p>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-form-box">
+        <a href="accueil.html" class="auth-back-link"><i class="fa-solid fa-arrow-left"></i> Retour à l'accueil</a>
+
+        <!-- VUE CONNEXION -->
+        <div id="loginView">
+          <h1 class="auth-title">Bon retour parmi nous</h1>
+          <p class="auth-sub">Connectez-vous pour accéder à votre profil.</p>
+
+          <div class="form-error" id="loginError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="loginErrorText"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="votre@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Mot de passe</label>
+            <div class="form-input-icon-wrap">
+              <input type="password" id="loginPassword" class="form-input" placeholder="Votre mot de passe" />
+              <i class="fa-solid fa-eye" id="toggleLoginPassword"></i>
+            </div>
+          </div>
+          <div class="form-row-between">
+            <a href="#" class="form-link-sm" id="showForgot">Mot de passe oublié ?</a>
+          </div>
+
+          <button type="button" class="form-submit" id="loginBtn">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Se connecter
+          </button>
+
+          <p class="auth-switch">Pas encore membre ? <a href="inscription.html">Créer mon profil</a></p>
+        </div>
+
+        <!-- VUE MOT DE PASSE OUBLIÉ -->
+        <div id="forgotView">
+          <h1 class="auth-title">Mot de passe oublié</h1>
+          <p class="auth-sub">Entrez votre email, nous vous enverrons un lien de réinitialisation.</p>
+
+          <div class="form-error" id="forgotError">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span id="forgotErrorText"></span>
+          </div>
+          <div class="form-success-inline" id="forgotSuccess">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Email envoyé ! Vérifiez votre boîte de réception.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="forgotEmail">Email</label>
+            <input type="email" id="forgotEmail" class="form-input" placeholder="votre@email.com" />
+          </div>
+
+          <button type="button" class="form-submit" id="forgotBtn">
+            <i class="fa-solid fa-paper-plane"></i>
+            Envoyer le lien
+          </button>
+
+          <p class="auth-switch"><a href="#" id="backToLogin">← Retour à la connexion</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    /* ---- TOGGLE PASSWORD VISIBILITY ---- */
+    document.getElementById('toggleLoginPassword').addEventListener('click', () => {
+      const input = document.getElementById('loginPassword');
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      document.getElementById('toggleLoginPassword').classList.toggle('fa-eye');
+      document.getElementById('toggleLoginPassword').classList.toggle('fa-eye-slash');
+    });
+
+    /* ---- SWITCH LOGIN / FORGOT VIEWS ---- */
+    document.getElementById('showForgot').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('forgotView').classList.add('visible');
+    });
+    document.getElementById('backToLogin').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('forgotView').classList.remove('visible');
+      document.getElementById('loginView').classList.remove('hidden');
+    });
+
+    /* ---- CONNEXION ---- */
+    function showLoginError(msg) {
+      document.getElementById('loginErrorText').textContent = msg;
+      document.getElementById('loginError').classList.add('visible');
+    }
+    function hideLoginError() {
+      document.getElementById('loginError').classList.remove('visible');
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      hideLoginError();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!email || !password) {
+        showLoginError('Merci de renseigner votre email et mot de passe.');
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Connexion...';
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.href = 'mon-compte.html';
+      } catch (err) {
+        console.error(err);
+        let msg = 'Email ou mot de passe incorrect.';
+        if (err.message && err.message.includes('Email not confirmed')) {
+          msg = 'Merci de confirmer votre email avant de vous connecter (vérifiez votre boîte mail).';
+        }
+        showLoginError(msg);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Se connecter';
+      }
+    });
+
+    /* ---- MOT DE PASSE OUBLIÉ ---- */
+    function showForgotError(msg) {
+      document.getElementById('forgotErrorText').textContent = msg;
+      document.getElementById('forgotError').classList.add('visible');
+    }
+
+    document.getElementById('forgotBtn').addEventListener('click', async () => {
+      document.getElementById('forgotError').classList.remove('visible');
+      document.getElementById('forgotSuccess').classList.remove('visible');
+      const email = document.getElementById('forgotEmail').value.trim();
+
+      if (!email) {
+        showForgotError('Merci de renseigner votre email.');
+        return;
+      }
+
+      const btn = document.getElementById('forgotBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Envoi...';
+
+      try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'connexion.html'
+        });
+        if (error) throw error;
+        document.getElementById('forgotSuccess').classList.add('visible');
+      } catch (err) {
+        console.error(err);
+        showForgotError('Une erreur est survenue. Réessayez.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer le lien';
+      }
+    });
+
+    /* Entrée pour soumettre */
+    document.querySelectorAll('#loginView .form-input').forEach(input => {
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+    });
+    document.getElementById('forgotEmail').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('forgotBtn').click();
+    });
+
+    /* Si déjà connecté, redirige direct vers le compte */
+    (async function checkAlreadyLoggedIn() {
+      const user = await getCurrentUser();
+      if (user) window.location.href = 'mon-compte.html';
+    })();
+  </script>
+</body>
+</html>

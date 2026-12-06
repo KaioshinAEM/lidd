@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Administration — LIDD Alumni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --vert:#1B7A3E; --vert-l:#25A055; --jaune:#F2B705; --rouge:#C0392B;
+      --blanc:#F7F5F0; --creme:#F1EDE2; --noir:#14201a; --gris:#3A3A3A; --gris-l:#84847c;
+      --border:rgba(0,0,0,0.08);
+      --font-display:'Fraunces', serif; --font:'Montserrat', sans-serif;
+      --radius:14px; --radius-sm:8px; --nav-h:64px; --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size:16px; scroll-behavior:smooth; }
+    body { font-family:var(--font); background:var(--blanc); color:var(--noir); min-height:100vh; }
+    img { display:block; max-width:100%; }
+    a { text-decoration:none; color:inherit; }
+    button { font-family:var(--font); cursor:pointer; border:none; background:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--vert-l); outline-offset:2px; }
+
+    /* ====== NAVBAR ====== */
+    #navbar { position:fixed; top:0; left:0; right:0; height:var(--nav-h); z-index:900; display:flex; align-items:center; padding:0 5%; background:var(--noir); border-bottom:1px solid rgba(255,255,255,0.08); }
+    .nav-brand { display:flex; align-items:center; gap:10px; min-width:0; }
+    .nav-brand-icon { width:32px; height:32px; border-radius:8px; background:rgba(192,57,43,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .nav-brand-icon i { color:var(--rouge); font-size:0.9rem; }
+    .nav-brand-text strong { display:block; font-size:0.78rem; font-weight:800; color:#fff; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap; }
+    .nav-brand-text span { font-size:0.62rem; color:rgba(255,255,255,0.4); white-space:nowrap; }
+    .nav-exit { margin-left:auto; display:flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.6); padding:8px 16px; border-radius:100px; border:1px solid rgba(255,255,255,0.15); transition:all var(--transition); flex-shrink:0; white-space:nowrap; }
+    .nav-exit:hover { color:#fff; border-color:rgba(255,255,255,0.35); }
+    .nav-exit span { display:inline; }
+
+    /* ====== GATES (états d'accès) ====== */
+    .gate { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .gate.hidden { display:none; }
+    .gate-box { text-align:center; max-width:380px; }
+    .gate-box > i { font-size:2.2rem; color:var(--gris-l); margin-bottom:16px; display:block; }
+    .gate-box p { font-size:0.9rem; color:var(--gris-l); line-height:1.6; }
+
+    /* ====== LAYOUT ADMIN ====== */
+    #admin-wrap { display:none; padding:calc(var(--nav-h) + 24px) 5% 60px; max-width:1200px; margin:0 auto; }
+    #admin-wrap.visible { display:block; }
+
+    .admin-header { margin-bottom:24px; }
+    .admin-title { font-family:var(--font-display); font-size:clamp(1.3rem,3vw,1.7rem); font-weight:600; color:var(--noir); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .admin-title i { color:var(--rouge); }
+    .admin-role-badge { font-size:0.6rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:4px 10px; border-radius:100px; background:rgba(192,57,43,0.1); color:var(--rouge); }
+    .admin-sub { font-size:0.82rem; color:var(--gris-l); margin-top:6px; }
+
+    /* Tabs — scrollable sur mobile */
+    .admin-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:24px; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .admin-tab { padding:11px 18px; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gris-l); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-2px; transition:color var(--transition), border-color var(--transition); display:flex; align-items:center; gap:7px; white-space:nowrap; flex-shrink:0; }
+    .admin-tab:hover { color:var(--vert); }
+    .admin-tab.active { color:var(--vert); border-bottom-color:var(--vert); }
+
+    .admin-panel { display:none; }
+    .admin-panel.active { display:block; }
+
+    /* ====== ONGLET RÔLES ====== */
+    .roles-toolbar { display:flex; gap:10px; align-items:center; margin-bottom:18px; flex-wrap:wrap; }
+    .search-input-wrap { position:relative; flex:1; min-width:180px; }
+    .search-input-wrap i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--gris-l); font-size:0.8rem; }
+    .search-input { width:100%; padding:10px 14px 10px 36px; background:#fff; border:1.5px solid var(--border); border-radius:100px; font-size:0.8rem; outline:none; transition:border-color var(--transition); }
+    .search-input:focus { border-color:var(--vert); }
+    .role-filter { padding:9px 14px; background:#fff; border:1.5px solid var(--border); border-radius:100px; font-size:0.72rem; font-weight:600; color:var(--gris); cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2384847c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:30px; outline:none; }
+
+    /* Table desktop */
+    .roles-table-wrap { background:#fff; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.04); }
+    .roles-table { width:100%; border-collapse:collapse; }
+    .roles-table th { text-align:left; font-size:0.62rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gris-l); padding:12px 16px; background:var(--creme); border-bottom:1px solid var(--border); }
+    .roles-table td { padding:12px 16px; border-bottom:1px solid var(--border); font-size:0.82rem; vertical-align:middle; }
+    .roles-table tr:last-child td { border-bottom:none; }
+    .rt-person { display:flex; align-items:center; gap:10px; }
+    .rt-avatar { width:34px; height:34px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    .rt-avatar-ph { width:34px; height:34px; border-radius:50%; background:rgba(27,122,62,0.08); display:flex; align-items:center; justify-content:center; color:var(--vert); font-weight:700; font-size:0.7rem; flex-shrink:0; }
+    .rt-name { font-weight:700; color:var(--noir); font-size:0.82rem; }
+    .rt-email { font-size:0.68rem; color:var(--gris-l); }
+    .role-badge { display:inline-flex; align-items:center; gap:4px; font-size:0.62rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:4px 10px; border-radius:100px; white-space:nowrap; }
+    .role-membre { background:rgba(132,132,124,0.1); color:var(--gris-l); }
+    .role-admin { background:rgba(27,122,62,0.1); color:var(--vert); }
+    .role-super_admin { background:rgba(192,57,43,0.1); color:var(--rouge); }
+    .role-select { padding:7px 10px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-size:0.75rem; font-weight:600; color:var(--noir); cursor:pointer; background:#fff; outline:none; max-width:140px; }
+    .role-select:disabled { opacity:0.5; cursor:not-allowed; }
+    .you-tag { font-size:0.58rem; font-weight:700; color:var(--jaune); background:rgba(242,183,5,0.12); padding:2px 7px; border-radius:100px; margin-left:6px; white-space:nowrap; }
+
+    /* Cards mobile (masquées desktop) */
+    .roles-cards { display:none; flex-direction:column; gap:12px; }
+    .role-card-item { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:16px; box-shadow:0 4px 16px rgba(0,0,0,0.04); }
+    .rci-top { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+    .rci-info { flex:1; min-width:0; }
+    .rci-name { font-size:0.85rem; font-weight:700; color:var(--noir); }
+    .rci-email { font-size:0.7rem; color:var(--gris-l); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .rci-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+
+    /* ====== ONGLET ÉVÉNEMENTS ====== */
+    .events-toolbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px; flex-wrap:wrap; }
+    .btn-new-event { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; background:var(--vert); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:var(--radius-sm); transition:background var(--transition), transform 0.2s; white-space:nowrap; }
+    .btn-new-event:hover { background:var(--vert-l); transform:translateY(-2px); }
+
+    .admin-events-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .admin-event-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,0.04); }
+    .aec-img { width:100%; aspect-ratio:16/8; object-fit:cover; background:var(--creme); }
+    .aec-body { padding:16px; }
+    .aec-title { font-family:var(--font-display); font-size:1rem; font-weight:600; color:var(--noir); margin-bottom:6px; }
+    .aec-date { font-size:0.7rem; color:var(--vert); font-weight:700; margin-bottom:8px; }
+    .aec-desc { font-size:0.76rem; color:var(--gris-l); line-height:1.6; margin-bottom:14px; }
+    .aec-actions { display:flex; gap:8px; }
+    .aec-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px; border-radius:var(--radius-sm); font-size:0.66rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; transition:all var(--transition); }
+    .aec-btn-edit { border:1.5px solid var(--vert); color:var(--vert); }
+    .aec-btn-edit:hover { background:var(--vert); color:#fff; }
+    .aec-btn-delete { border:1.5px solid var(--rouge); color:var(--rouge); }
+    .aec-btn-delete:hover { background:var(--rouge); color:#fff; }
+
+    /* ====== ONGLET VÉRIFICATIONS ====== */
+    .verif-item { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:12px; box-shadow:0 4px 16px rgba(0,0,0,0.04); }
+    .verif-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .verif-avatar { width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    .verif-avatar-ph { width:40px; height:40px; border-radius:50%; background:rgba(27,122,62,0.08); display:flex; align-items:center; justify-content:center; color:var(--vert); font-weight:700; font-size:0.75rem; flex-shrink:0; }
+    .verif-name { font-size:0.85rem; font-weight:700; color:var(--noir); }
+    .verif-email { font-size:0.7rem; color:var(--gris-l); }
+    .verif-details { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+    .verif-detail-box { background:var(--creme); border-radius:var(--radius-sm); padding:10px 14px; }
+    .verif-detail-label { font-size:0.6rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--gris-l); margin-bottom:3px; }
+    .verif-detail-val { font-size:0.85rem; font-weight:700; color:var(--noir); font-family:monospace; }
+    .verif-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .verif-btn { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:100px; font-size:0.68rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; transition:all var(--transition); }
+    .verif-btn-approve { background:var(--vert); color:#fff; }
+    .verif-btn-approve:hover { background:var(--vert-l); }
+    .verif-btn-reject { border:1.5px solid var(--rouge); color:var(--rouge); }
+    .verif-btn-reject:hover { background:var(--rouge); color:#fff; }
+    .verif-btn-search { border:1.5px solid var(--border); color:var(--gris); }
+    .verif-btn-search:hover { border-color:var(--vert); color:var(--vert); }
+
+    /* ====== ONGLET MODÉRATION ====== */
+    .mod-item { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:18px; margin-bottom:12px; box-shadow:0 4px 16px rgba(0,0,0,0.04); }
+    .mod-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .mod-avatar { width:32px; height:32px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    .mod-avatar-ph { width:32px; height:32px; border-radius:50%; background:rgba(27,122,62,0.08); display:flex; align-items:center; justify-content:center; color:var(--vert); font-weight:700; font-size:0.65rem; flex-shrink:0; }
+    .mod-author { font-size:0.8rem; font-weight:700; color:var(--noir); }
+    .mod-date { font-size:0.65rem; color:var(--gris-l); }
+    .mod-title { font-size:0.86rem; font-weight:700; color:var(--noir); margin-bottom:8px; }
+    .mod-content { font-size:0.8rem; color:var(--gris); line-height:1.7; margin-bottom:14px; }
+    .mod-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .mod-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:100px; font-size:0.68rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; transition:all var(--transition); }
+    .mod-btn-approve { background:var(--vert); color:#fff; }
+    .mod-btn-approve:hover { background:var(--vert-l); }
+    .mod-btn-reject { border:1.5px solid var(--rouge); color:var(--rouge); }
+    .mod-btn-reject:hover { background:var(--rouge); color:#fff; }
+
+    .empty-state { text-align:center; padding:50px 20px; color:var(--gris-l); }
+    .empty-state i { font-size:2rem; opacity:0.25; display:block; margin-bottom:12px; }
+
+    /* ====== MODAL ÉVÉNEMENT ====== */
+    #eventModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2000; align-items:center; justify-content:center; padding:16px; }
+    #eventModal.open { display:flex; }
+    .modal-box { background:#fff; border-radius:var(--radius); width:100%; max-width:500px; max-height:90vh; overflow-y:auto; padding:24px; }
+    .modal-title { font-family:var(--font-display); font-size:1.15rem; font-weight:600; margin-bottom:20px; }
+    .form-group { margin-bottom:14px; }
+    .form-label { display:block; font-size:0.66rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--noir); margin-bottom:6px; }
+    .form-input, .form-textarea { width:100%; padding:10px 13px; background:#fff; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:var(--font); font-size:0.82rem; outline:none; transition:border-color var(--transition); }
+    .form-input:focus, .form-textarea:focus { border-color:var(--vert); }
+    .form-textarea { resize:vertical; min-height:76px; }
+    .modal-actions { display:flex; gap:10px; margin-top:20px; }
+    .modal-btn { flex:1; padding:11px; border-radius:var(--radius-sm); font-size:0.72rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; }
+    .modal-btn-cancel { border:1.5px solid var(--border); color:var(--gris); }
+    .modal-btn-save { background:var(--vert); color:#fff; }
+    .modal-btn-save:hover { background:var(--vert-l); }
+
+    /* ====== IMAGE DROPZONE ====== */
+    .image-dropzone {
+      position:relative;
+      border:2px dashed var(--border);
+      border-radius:var(--radius-sm);
+      background:var(--creme);
+      cursor:pointer;
+      transition:border-color var(--transition), background var(--transition);
+      overflow:hidden;
+    }
+    .image-dropzone:hover, .image-dropzone.dragover { border-color:var(--vert); background:rgba(27,122,62,0.04); }
+    .dropzone-empty { padding:32px 20px; text-align:center; }
+    .dropzone-empty i { font-size:1.8rem; color:var(--gris-l); display:block; margin-bottom:10px; }
+    .dropzone-empty p { font-size:0.82rem; color:var(--gris); margin-bottom:4px; }
+    .dropzone-empty span { font-size:0.68rem; color:var(--gris-l); }
+    .dropzone-preview { position:relative; aspect-ratio:16/9; }
+    .dropzone-preview img { width:100%; height:100%; object-fit:cover; display:block; }
+    .dropzone-remove {
+      position:absolute; top:8px; right:8px;
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(0,0,0,0.6); color:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.75rem; transition:background var(--transition);
+    }
+    .dropzone-remove:hover { background:var(--rouge); }
+    .dropzone-uploading { position:absolute; inset:0; background:rgba(255,255,255,0.85); display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:var(--vert); }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width:1024px) {
+      .admin-events-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:820px) {
+      .roles-table-wrap { display:none; }
+      .roles-cards { display:flex; }
+    }
+    @media (max-width:768px) {
+      .nav-exit span { display:none; }
+      .nav-exit { padding:8px 10px; }
+      #admin-wrap { padding:calc(var(--nav-h) + 16px) 5% 48px; }
+      .admin-events-grid { grid-template-columns:1fr; }
+      .roles-toolbar { flex-direction:column; align-items:stretch; }
+      .role-filter { width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="accueil.html" class="nav-brand">
+      <div class="nav-brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="nav-brand-text"><strong>Administration</strong><span>LIDD Alumni</span></div>
+    </a>
+    <a href="accueil.html" class="nav-exit"><i class="fa-solid fa-arrow-left"></i> <span>Retour au site</span></a>
+  </nav>
+
+  <!-- GATE 1 : vérification en cours -->
+  <div class="gate" id="gateLoading">
+    <div class="gate-box">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Vérification des autorisations...</p>
+    </div>
+  </div>
+
+  <!-- GATE 2 : accès refusé (pas admin) -->
+  <div class="gate hidden" id="gateDenied">
+    <div class="gate-box">
+      <i class="fa-solid fa-ban"></i>
+      <p>Redirection...</p>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTENT -->
+  <div id="admin-wrap">
+    <div class="admin-header">
+      <h1 class="admin-title">
+        <i class="fa-solid fa-shield-halved"></i> Panneau d'administration
+        <span class="admin-role-badge" id="myRoleBadge">—</span>
+      </h1>
+      <p class="admin-sub">Gestion des événements, modération des témoignages<span id="rolesTabMention"> et des rôles</span>.</p>
+    </div>
+
+    <div class="admin-tabs" id="adminTabsRow">
+      <div class="admin-tab" data-tab="roles" id="rolesTabBtn"><i class="fa-solid fa-users-gear"></i> Rôles</div>
+      <div class="admin-tab" data-tab="verifications" id="verificationsTabBtn"><i class="fa-solid fa-id-card-clip"></i> Vérifications <span id="verifCountBadge" style="display:none;background:var(--rouge);color:#fff;font-size:0.6rem;padding:1px 6px;border-radius:100px;margin-left:4px;"></span></div>
+      <div class="admin-tab active" data-tab="evenements"><i class="fa-solid fa-calendar-star"></i> Événements</div>
+      <div class="admin-tab" data-tab="moderation"><i class="fa-solid fa-quote-left"></i> Modération</div>
+    </div>
+
+    <!-- ONGLET RÔLES (super_admin uniquement) -->
+    <div class="admin-panel" data-panel="roles" id="rolesPanel">
+      <div class="roles-toolbar">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-input" id="roleSearchInput" placeholder="Rechercher un membre..." />
+        </div>
+        <select class="role-filter" id="roleFilterSelect">
+          <option value="">Tous les rôles</option>
+          <option value="membre">Membre</option>
+          <option value="admin">Admin</option>
+          <option value="super_admin">Super admin</option>
+        </select>
+      </div>
+
+      <!-- Table desktop -->
+      <div class="roles-table-wrap">
+        <table class="roles-table">
+          <thead>
+            <tr><th>Membre</th><th>Promotion</th><th>Rôle actuel</th><th>Modifier rôle</th><th>Badge</th></tr>
+          </thead>
+          <tbody id="rolesTableBody">
+            <tr><td colspan="5"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Cards mobile -->
+      <div class="roles-cards" id="rolesCardsWrap"></div>
+    </div>
+
+    <!-- ONGLET VÉRIFICATIONS (super_admin uniquement) -->
+    <div class="admin-panel" data-panel="verifications" id="verificationsPanel">
+      <p style="font-size:0.82rem;color:var(--gris-l);margin-bottom:20px">Vérifiez le matricule auprès des archives du LIDD avant d'approuver — une fois approuvé, le membre reçoit le badge Verified et devient visible dans l'annuaire.</p>
+      <div id="verificationsList">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+
+    <!-- ONGLET ÉVÉNEMENTS -->
+    <div class="admin-panel active" data-panel="evenements">
+      <div class="events-toolbar">
+        <p style="font-size:0.82rem;color:var(--gris-l)">Créez, modifiez ou supprimez les événements affichés publiquement.</p>
+        <button class="btn-new-event" id="newEventBtn"><i class="fa-solid fa-plus"></i> Nouvel événement</button>
+      </div>
+      <div class="admin-events-grid" id="adminEventsGrid">
+        <div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+
+    <!-- ONGLET MODÉRATION -->
+    <div class="admin-panel" data-panel="moderation">
+      <p style="font-size:0.82rem;color:var(--gris-l);margin-bottom:20px">Témoignages en attente de validation avant publication.</p>
+      <div id="moderationList">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ÉVÉNEMENT -->
+  <div id="eventModal">
+    <div class="modal-box">
+      <p class="modal-title" id="modalTitle">Nouvel événement</p>
+      <input type="hidden" id="eventId" />
+      <div class="form-group">
+        <label class="form-label">Titre <span style="color:var(--rouge)">*</span></label>
+        <input type="text" id="eTitre" class="form-input" placeholder="Ex: Retrouvailles promotion 2019" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date <span style="color:var(--rouge)">*</span></label>
+        <input type="date" id="eDate" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Lieu</label>
+        <input type="text" id="eLieu" class="form-input" placeholder="Ex: Djambala, salle polyvalente du LIDD" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea id="eDescription" class="form-textarea" placeholder="Détails de l'événement..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Image de l'événement</label>
+        <div class="image-dropzone" id="imageDropzone">
+          <input type="file" id="eImageFile" accept="image/*" style="display:none" />
+          <div id="dropzoneEmpty" class="dropzone-empty">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p><strong>Cliquez</strong> ou <strong>glissez-déposez</strong> une image ici</p>
+            <span>JPG, PNG — 5 Mo max</span>
+          </div>
+          <div id="dropzonePreview" class="dropzone-preview" style="display:none">
+            <img id="dropzonePreviewImg" alt="Aperçu" />
+            <button type="button" class="dropzone-remove" id="dropzoneRemoveBtn"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        </div>
+        <input type="hidden" id="eImageUrl" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Lien externe (optionnel)</label>
+        <input type="url" id="eLienExterne" class="form-input" placeholder="Formulaire d'inscription, groupe WhatsApp..." />
+      </div>
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-cancel" id="modalCancelBtn">Annuler</button>
+        <button class="modal-btn modal-btn-save" id="modalSaveBtn"><i class="fa-solid fa-floppy-disk"></i> Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/supabase-config.js"></script>
+  <script>
+    let currentUserId = null;
+    let myRole = null;
+    let allMembers = [];
+
+    /* ============================================================
+       GATE : vérification du rôle uniquement (admin ou super_admin)
+    ============================================================ */
+    (async function initGate() {
+      const user = await getCurrentUser();
+      if (!user) { window.location.href = 'connexion.html'; return; }
+      currentUserId = user.id;
+
+      myRole = await getMyRole();
+      if (myRole !== 'admin' && myRole !== 'super_admin') {
+        document.getElementById('gateLoading').classList.add('hidden');
+        document.getElementById('gateDenied').classList.remove('hidden');
+        setTimeout(() => window.location.href = 'accueil.html', 900);
+        return;
+      }
+
+      enterAdmin();
+    })();
+
+    /* ============================================================
+       ENTRÉE DANS L'ADMIN
+    ============================================================ */
+    function enterAdmin() {
+      document.querySelectorAll('.gate').forEach(g => g.classList.add('hidden'));
+      document.getElementById('admin-wrap').classList.add('visible');
+
+      const roleLabels = { admin: 'Admin', super_admin: 'Super admin' };
+      document.getElementById('myRoleBadge').textContent = roleLabels[myRole] || myRole;
+
+      if (myRole === 'super_admin') {
+        document.getElementById('rolesTabBtn').style.display = 'flex';
+        document.getElementById('verificationsTabBtn').style.display = 'flex';
+        loadRoles();
+        loadVerifications();
+      } else {
+        document.getElementById('rolesTabBtn').style.display = 'none';
+        document.getElementById('verificationsTabBtn').style.display = 'none';
+        document.getElementById('rolesTabMention').style.display = 'none';
+      }
+
+      loadAdminEvents();
+      loadModeration();
+    }
+
+    /* ---- TABS ---- */
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.style.display === 'none') return;
+        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector(`.admin-panel[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+      });
+    });
+
+    /* ============================================================
+       ONGLET RÔLES (super_admin uniquement)
+    ============================================================ */
+    async function loadRoles() {
+      const { data, error } = await supabaseClient.from('profiles').select('*').order('created_at', { ascending: false });
+      if (error) { console.error(error); return; }
+      allMembers = data || [];
+      renderRolesTable();
+    }
+
+    function renderRolesTable() {
+      const tbody = document.getElementById('rolesTableBody');
+      const cardsWrap = document.getElementById('rolesCardsWrap');
+      const search = document.getElementById('roleSearchInput').value.trim().toLowerCase();
+      const roleFilter = document.getElementById('roleFilterSelect').value;
+
+      let filtered = allMembers.filter(m => {
+        const matchSearch = !search || `${m.prenom} ${m.nom} ${m.email}`.toLowerCase().includes(search);
+        const matchRole = !roleFilter || m.role === roleFilter;
+        return matchSearch && matchRole;
+      });
+
+      const roleLabels = { membre: 'Membre', admin: 'Admin', super_admin: 'Super admin' };
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><i class="fa-solid fa-user-slash"></i>Aucun membre trouvé.</div></td></tr>`;
+        cardsWrap.innerHTML = `<div class="empty-state"><i class="fa-solid fa-user-slash"></i>Aucun membre trouvé.</div>`;
+        return;
+      }
+
+      function roleSelectHtml(m, isYou) {
+        return `
+          <select class="role-select" data-id="${m.id}" ${isYou ? 'disabled title="Vous ne pouvez pas modifier votre propre rôle"' : ''}>
+            <option value="membre" ${m.role === 'membre' ? 'selected' : ''}>Membre</option>
+            <option value="admin" ${m.role === 'admin' ? 'selected' : ''}>Admin</option>
+            <option value="super_admin" ${m.role === 'super_admin' ? 'selected' : ''}>Super admin</option>
+          </select>`;
+      }
+
+      function badgeSelectHtml(m) {
+        return `
+          <select class="role-select badge-select" data-id="${m.id}">
+            <option value="" ${!m.badge ? 'selected' : ''}>Aucun badge</option>
+            <option value="verified" ${m.badge === 'verified' ? 'selected' : ''}>✓ Verified</option>
+            <option value="contributor" ${m.badge === 'contributor' ? 'selected' : ''}>Contributor</option>
+            <option value="mentor" ${m.badge === 'mentor' ? 'selected' : ''}>Mentor</option>
+            <option value="ambassador" ${m.badge === 'ambassador' ? 'selected' : ''}>Ambassador</option>
+          </select>`;
+      }
+
+      // Table desktop
+      tbody.innerHTML = filtered.map(m => {
+        const isYou = m.id === currentUserId;
+        const avatarHtml = m.photo_url ? `<img src="${escapeHtml(m.photo_url)}" class="rt-avatar" alt="" />` : `<div class="rt-avatar-ph">${getInitials(m.prenom, m.nom)}</div>`;
+        return `
+          <tr>
+            <td><div class="rt-person">${avatarHtml}<div><div class="rt-name">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)} ${isYou ? '<span class="you-tag">Vous</span>' : ''}${renderBadgeInline(m.badge)}</div><div class="rt-email">${escapeHtml(m.email)}</div></div></div></td>
+            <td>${formatPromotion(m.promotion)}</td>
+            <td><span class="role-badge role-${m.role}">${roleLabels[m.role] || m.role}</span></td>
+            <td>${roleSelectHtml(m, isYou)}</td>
+            <td>${badgeSelectHtml(m)}</td>
+          </tr>`;
+      }).join('');
+
+      // Cards mobile
+      cardsWrap.innerHTML = filtered.map(m => {
+        const isYou = m.id === currentUserId;
+        const avatarHtml = m.photo_url ? `<img src="${escapeHtml(m.photo_url)}" class="rt-avatar" alt="" />` : `<div class="rt-avatar-ph">${getInitials(m.prenom, m.nom)}</div>`;
+        return `
+          <div class="role-card-item">
+            <div class="rci-top">
+              ${avatarHtml}
+              <div class="rci-info">
+                <div class="rci-name">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)} ${isYou ? '<span class="you-tag">Vous</span>' : ''}${renderBadgeInline(m.badge)}</div>
+                <div class="rci-email">${escapeHtml(m.email)}</div>
+              </div>
+            </div>
+            <div class="rci-bottom">
+              <span class="role-badge role-${m.role}">${roleLabels[m.role] || m.role}</span>
+              ${roleSelectHtml(m, isYou)}
+            </div>
+            <div class="rci-bottom" style="margin-top:10px">
+              <span style="font-size:0.68rem;color:var(--gris-l);font-weight:700;text-transform:uppercase;letter-spacing:0.05em">Badge</span>
+              ${badgeSelectHtml(m)}
+            </div>
+          </div>`;
+      }).join('');
+
+      // Attacher les listeners rôle (table + cards)
+      document.querySelectorAll('.role-select:not(.badge-select)').forEach(select => {
+        select.addEventListener('change', async (e) => {
+          const memberId = e.target.dataset.id;
+          const newRole = e.target.value;
+          const member = allMembers.find(m => m.id === memberId);
+
+          if (!confirm(`Confirmer le changement de rôle de ${member.prenom} ${member.nom} vers "${roleLabels[newRole]}" ?`)) {
+            renderRolesTable();
+            return;
+          }
+
+          const { error } = await supabaseClient.from('profiles').update({ role: newRole }).eq('id', memberId);
+          if (error) { alert('Erreur : ' + error.message); renderRolesTable(); return; }
+
+          member.role = newRole;
+          renderRolesTable();
+        });
+      });
+
+      // Attacher les listeners badge (table + cards)
+      document.querySelectorAll('.badge-select').forEach(select => {
+        select.addEventListener('change', async (e) => {
+          const memberId = e.target.dataset.id;
+          const newBadge = e.target.value || null;
+          const member = allMembers.find(m => m.id === memberId);
+          const label = newBadge ? BADGE_META[newBadge].label : 'aucun badge';
+
+          if (!confirm(`Attribuer "${label}" à ${member.prenom} ${member.nom} ?`)) {
+            renderRolesTable();
+            return;
+          }
+
+          const { error } = await supabaseClient.from('profiles').update({ badge: newBadge }).eq('id', memberId);
+          if (error) { alert('Erreur : ' + error.message); renderRolesTable(); return; }
+
+          member.badge = newBadge;
+          renderRolesTable();
+        });
+      });
+    }
+
+    document.getElementById('roleSearchInput').addEventListener('input', renderRolesTable);
+    document.getElementById('roleFilterSelect').addEventListener('change', renderRolesTable);
+
+    /* ============================================================
+       ONGLET VÉRIFICATIONS (super_admin uniquement)
+    ============================================================ */
+    async function loadVerifications() {
+      const list = document.getElementById('verificationsList');
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('verification_status', 'en_attente')
+        .order('created_at', { ascending: true });
+
+      if (error) { console.error(error); list.innerHTML = `<div class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</div>`; return; }
+
+      const badgeEl = document.getElementById('verifCountBadge');
+      if (data && data.length > 0) {
+        badgeEl.textContent = data.length;
+        badgeEl.style.display = 'inline-block';
+      } else {
+        badgeEl.style.display = 'none';
+      }
+
+      if (!data || data.length === 0) {
+        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-circle-check"></i>Aucune vérification en attente. Tout est à jour !</div>`;
+        return;
+      }
+
+      list.innerHTML = data.map(m => {
+        const avatarHtml = m.photo_url ? `<img src="${escapeHtml(m.photo_url)}" class="verif-avatar" alt="" />` : `<div class="verif-avatar-ph">${getInitials(m.prenom, m.nom)}</div>`;
+        const searchQuery = encodeURIComponent(`${m.matricule || ''} ${m.prenom} ${m.nom} baccalauréat LIDD Djambala`);
+
+        return `
+          <div class="verif-item">
+            <div class="verif-header">
+              ${avatarHtml}
+              <div>
+                <div class="verif-name">${escapeHtml(m.prenom)} ${escapeHtml(m.nom)}</div>
+                <div class="verif-email">${escapeHtml(m.email)}</div>
+              </div>
+            </div>
+            <div class="verif-details">
+              <div class="verif-detail-box">
+                <div class="verif-detail-label">Matricule déclaré</div>
+                <div class="verif-detail-val">${escapeHtml(m.matricule || '—')}</div>
+              </div>
+              <div class="verif-detail-box">
+                <div class="verif-detail-label">Promotion déclarée</div>
+                <div class="verif-detail-val">${formatPromotion(m.promotion)}</div>
+              </div>
+            </div>
+            <div class="verif-actions">
+              <a href="https://www.google.com/search?q=${searchQuery}" target="_blank" rel="noopener" class="verif-btn verif-btn-search"><i class="fa-solid fa-magnifying-glass"></i> Rechercher le matricule</a>
+              <button class="verif-btn verif-btn-approve" onclick="reviewVerification('${m.id}', 'verifie')"><i class="fa-solid fa-check"></i> Approuver</button>
+              <button class="verif-btn verif-btn-reject" onclick="reviewVerification('${m.id}', 'rejete')"><i class="fa-solid fa-xmark"></i> Rejeter</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function reviewVerification(profileId, status) {
+      const label = status === 'verifie' ? 'approuver' : 'rejeter';
+      if (!confirm(`Confirmer : ${label} cette demande de vérification ?`)) return;
+
+      const updates = { verification_status: status };
+      if (status === 'verifie') updates.badge = 'verified';
+
+      const { error } = await supabaseClient.from('profiles').update(updates).eq('id', profileId);
+      if (error) { alert('Erreur : ' + error.message); return; }
+
+      await loadVerifications();
+      if (myRole === 'super_admin') await loadRoles(); // rafraîchir aussi la table des rôles si visible
+    }
+
+    /* ============================================================
+       ONGLET ÉVÉNEMENTS (admin + super_admin)
+    ============================================================ */
+    async function loadAdminEvents() {
+      const grid = document.getElementById('adminEventsGrid');
+      const { data, error } = await supabaseClient.from('evenements').select('*').order('date_evenement', { ascending: false });
+
+      if (error) { console.error(error); grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Erreur de chargement : ${escapeHtml(error.message)}</div>`; return; }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-calendar-xmark"></i>Aucun événement pour l'instant.</div>`;
+        return;
+      }
+
+      grid.innerHTML = data.map(e => {
+        const d = new Date(e.date_evenement);
+        const dateLabel = d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+        return `
+          <div class="admin-event-card">
+            ${e.image_url ? `<img src="${escapeHtml(e.image_url)}" class="aec-img" alt="" />` : ''}
+            <div class="aec-body">
+              <p class="aec-title">${escapeHtml(e.titre)}</p>
+              <p class="aec-date"><i class="fa-solid fa-calendar"></i> ${dateLabel}</p>
+              ${e.description ? `<p class="aec-desc">${escapeHtml(e.description)}</p>` : ''}
+              <div class="aec-actions">
+                <button class="aec-btn aec-btn-edit" onclick="editEvent('${e.id}')"><i class="fa-solid fa-pen"></i> Modifier</button>
+                <button class="aec-btn aec-btn-delete" onclick="deleteEvent('${e.id}')"><i class="fa-solid fa-trash"></i> Supprimer</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      window._adminEventsCache = data;
+    }
+
+    const eventModal = document.getElementById('eventModal');
+    document.getElementById('newEventBtn').addEventListener('click', () => openEventModal());
+    document.getElementById('modalCancelBtn').addEventListener('click', closeEventModal);
+    eventModal.addEventListener('click', e => { if (e.target === eventModal) closeEventModal(); });
+
+    function openEventModal(event = null) {
+      document.getElementById('modalTitle').textContent = event ? "Modifier l'événement" : 'Nouvel événement';
+      document.getElementById('eventId').value = event ? event.id : '';
+      document.getElementById('eTitre').value = event ? event.titre : '';
+      document.getElementById('eDate').value = event ? event.date_evenement : '';
+      document.getElementById('eLieu').value = event ? (event.lieu || '') : '';
+      document.getElementById('eDescription').value = event ? (event.description || '') : '';
+      document.getElementById('eLienExterne').value = event ? (event.lien_externe || '') : '';
+
+      // Réinitialiser / préremplir la dropzone image
+      document.getElementById('eImageUrl').value = event ? (event.image_url || '') : '';
+      document.getElementById('eImageFile').value = '';
+      if (event && event.image_url) {
+        showDropzonePreview(event.image_url);
+      } else {
+        resetDropzone();
+      }
+
+      eventModal.classList.add('open');
+    }
+    function closeEventModal() { eventModal.classList.remove('open'); }
+
+    function editEvent(id) {
+      const event = window._adminEventsCache.find(e => e.id === id);
+      if (event) openEventModal(event);
+    }
+
+    async function deleteEvent(id) {
+      if (!confirm('Supprimer définitivement cet événement ?')) return;
+      const { error } = await supabaseClient.from('evenements').delete().eq('id', id);
+      if (error) { alert('Erreur : ' + error.message); return; }
+      await loadAdminEvents();
+    }
+
+    /* ---- DROPZONE IMAGE : clic, glisser-déposer, upload Supabase Storage ---- */
+    const dropzone = document.getElementById('imageDropzone');
+    const fileInput = document.getElementById('eImageFile');
+    const dropzoneEmpty = document.getElementById('dropzoneEmpty');
+    const dropzonePreview = document.getElementById('dropzonePreview');
+    const dropzonePreviewImg = document.getElementById('dropzonePreviewImg');
+
+    function resetDropzone() {
+      dropzoneEmpty.style.display = 'block';
+      dropzonePreview.style.display = 'none';
+      dropzonePreviewImg.src = '';
+      document.getElementById('eImageUrl').value = '';
+    }
+
+    function showDropzonePreview(url) {
+      dropzoneEmpty.style.display = 'none';
+      dropzonePreview.style.display = 'block';
+      dropzonePreviewImg.src = url;
+    }
+
+    // Clic sur la zone (hors bouton suppression) ouvre l'explorateur de fichiers
+    dropzone.addEventListener('click', (e) => {
+      if (e.target.closest('#dropzoneRemoveBtn')) return;
+      fileInput.click();
+    });
+
+    // Sélection via l'explorateur
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) handleImageFile(file);
+    });
+
+    // Glisser-déposer
+    ['dragenter', 'dragover'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(evt => {
+      dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files[0];
+      if (file) handleImageFile(file);
+    });
+
+    // Suppression de l'image sélectionnée / existante
+    document.getElementById('dropzoneRemoveBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetDropzone();
+      fileInput.value = '';
+    });
+
+    async function handleImageFile(file) {
+      if (!file.type.startsWith('image/')) { alert('Merci de sélectionner un fichier image (JPG, PNG...).'); return; }
+      if (file.size > 5 * 1024 * 1024) { alert('L\'image ne doit pas dépasser 5 Mo.'); return; }
+
+      // Aperçu immédiat local pendant l'upload
+      const localPreviewUrl = URL.createObjectURL(file);
+      showDropzonePreview(localPreviewUrl);
+
+      const uploadingDiv = document.createElement('div');
+      uploadingDiv.className = 'dropzone-uploading';
+      uploadingDiv.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      dropzonePreview.appendChild(uploadingDiv);
+
+      try {
+        const ext = file.name.split('.').pop();
+        const filePath = `${currentUserId}/${Date.now()}.${ext}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('evenements')
+          .upload(filePath, file, { upsert: true });
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = supabaseClient.storage.from('evenements').getPublicUrl(filePath);
+        document.getElementById('eImageUrl').value = urlData.publicUrl;
+        showDropzonePreview(urlData.publicUrl);
+
+      } catch (err) {
+        alert('Erreur lors du téléversement de l\'image : ' + err.message);
+        resetDropzone();
+      } finally {
+        uploadingDiv.remove();
+      }
+    }
+
+    document.getElementById('modalSaveBtn').addEventListener('click', async () => {
+      const id = document.getElementById('eventId').value;
+      const titre = document.getElementById('eTitre').value.trim();
+      const date = document.getElementById('eDate').value;
+
+      if (!titre || !date) { alert('Le titre et la date sont obligatoires.'); return; }
+
+      const payload = {
+        titre,
+        date_evenement: date,
+        lieu: document.getElementById('eLieu').value.trim() || null,
+        description: document.getElementById('eDescription').value.trim() || null,
+        image_url: document.getElementById('eImageUrl').value.trim() || null,
+        lien_externe: document.getElementById('eLienExterne').value.trim() || null,
+      };
+
+      const btn = document.getElementById('modalSaveBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enregistrement...';
+
+      let error;
+      if (id) {
+        ({ error } = await supabaseClient.from('evenements').update(payload).eq('id', id));
+      } else {
+        payload.created_by = currentUserId;
+        ({ error } = await supabaseClient.from('evenements').insert(payload));
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Enregistrer';
+
+      if (error) { alert('Erreur : ' + error.message); return; }
+      closeEventModal();
+      await loadAdminEvents();
+    });
+
+    /* ============================================================
+       ONGLET MODÉRATION (admin + super_admin)
+    ============================================================ */
+    async function loadModeration() {
+      const list = document.getElementById('moderationList');
+      const { data, error } = await supabaseClient
+        .from('temoignages')
+        .select('*, profiles(prenom, nom, photo_url)')
+        .eq('approuve', false)
+        .order('created_at', { ascending: true });
+
+      if (error) { console.error(error); list.innerHTML = `<div class="empty-state">Erreur de chargement : ${escapeHtml(error.message)}</div>`; return; }
+
+      if (!data || data.length === 0) {
+        list.innerHTML = `<div class="empty-state"><i class="fa-solid fa-circle-check"></i>Aucun témoignage en attente. Tout est à jour !</div>`;
+        return;
+      }
+
+      list.innerHTML = data.map(t => {
+        const p = t.profiles;
+        const authorName = p ? `${p.prenom} ${p.nom}` : 'Membre';
+        const avatarHtml = p && p.photo_url ? `<img src="${escapeHtml(p.photo_url)}" class="mod-avatar" alt="" />` : `<div class="mod-avatar-ph">${p ? getInitials(p.prenom, p.nom) : '?'}</div>`;
+        const dateLabel = new Date(t.created_at).toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+
+        return `
+          <div class="mod-item">
+            <div class="mod-header">${avatarHtml}<div><div class="mod-author">${escapeHtml(authorName)}</div><div class="mod-date">${dateLabel}</div></div></div>
+            <p class="mod-title">${escapeHtml(t.titre)}</p>
+            <p class="mod-content">${escapeHtml(t.contenu)}</p>
+            <div class="mod-actions">
+              <button class="mod-btn mod-btn-approve" onclick="moderateTemoignage('${t.id}', true)"><i class="fa-solid fa-check"></i> Approuver</button>
+              <button class="mod-btn mod-btn-reject" onclick="moderateTemoignage('${t.id}', false)"><i class="fa-solid fa-xmark"></i> Rejeter</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function moderateTemoignage(id, approve) {
+      if (approve) {
+        const { error } = await supabaseClient.from('temoignages').update({ approuve: true }).eq('id', id);
+        if (error) { alert('Erreur lors de l\'approbation : ' + error.message); return; }
+      } else {
+        if (!confirm('Rejeter et supprimer définitivement ce témoignage ?')) return;
+        const { error } = await supabaseClient.from('temoignages').delete().eq('id', id);
+        if (error) { alert('Erreur lors du rejet : ' + error.message); return; }
+      }
+      await loadModeration();
+    }
+  </script>
+</body>
+</html>
